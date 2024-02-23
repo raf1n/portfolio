@@ -1,8 +1,9 @@
+"use client";
 import React from "react";
 import Image from "next/image";
+import Autoplay from "embla-carousel-autoplay";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -11,10 +12,18 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../ui/alert-dialog";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+
 import { Button } from "../ui/button";
 import Link from "next/link";
 
 const Works = () => {
+  const plugin = React.useRef(Autoplay({ delay: 2000 }));
+
   return (
     <div className="mx-auto mt-10 border-t-2">
       <h2 className="text-2xl font-semibold mb-6 mt-4">Selected Works</h2>
@@ -24,7 +33,7 @@ const Works = () => {
             <div className="bg-white shadow rounded-lg space-x-4 p-4">
               <div className=" block">
                 <div className="">
-                  <div className="max-h-[400px] rounded-lg overflow-y-scroll">
+                  <div className="max-h-[400px] rounded-lg overflow-hidden hover:overflow-y-scroll">
                     <Image
                       alt="Akuntana website screenshot"
                       className="rounded-lg"
@@ -36,6 +45,7 @@ const Works = () => {
                     />
                   </div>
                 </div>
+
                 <p className="text-xl mt-4 font-semibold text-gray-900">
                   EaseShopping
                 </p>
@@ -82,10 +92,8 @@ const Works = () => {
                     delivering a superior shopping experience to users.
                   </li>
                 </ul>
-                <div className="flex items-center gap-2 mt-6 space-y-4">
-                  <p className="font-medium text-gray-700 mt-2">
-                    Technologies:{" "}
-                  </p>
+                <div className="flex items-center gap-2 mt-6">
+                  <p className="font-medium text-gray-700 ">Technologies: </p>
                   <p className="space-x-2">
                     <span className="border px-2 py-2 rounded-md shadow text-gray-700">
                       Next.js
@@ -122,21 +130,35 @@ const Works = () => {
           <AlertDialogTrigger asChild>
             <div className="bg-white shadow rounded-lg space-x-4 p-4">
               <div className=" block">
-                <div className="">
-                  <div className="max-h-[400px] rounded-lg overflow-y-scroll">
-                    <Image
-                      alt="Akuntana website screenshot"
-                      className="rounded-lg"
-                      height={400}
-                      src="/assets/ecom-image-1.png"
-                      layout="fixed"
-                      objectFit="cover"
-                      width={600}
-                    />
-                  </div>
-                </div>
+                <Carousel
+                  plugins={[plugin.current]}
+                  className="w-full"
+                  onMouseEnter={plugin.current.stop}
+                  onMouseLeave={plugin.current.reset}
+                >
+                  <CarouselContent>
+                    {Array.from({ length: 2 }).map((_, index) => (
+                      <CarouselItem key={index}>
+                        <div className="">
+                          <div className="max-h-[400px] rounded-lg hover:overflow-y-scroll">
+                            <Image
+                              alt="Akuntana website screenshot"
+                              className="rounded-lg"
+                              height={400}
+                              src="/assets/ecom-image-1.png"
+                              layout="fixed"
+                              objectFit="cover"
+                              width={600}
+                            />
+                          </div>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                </Carousel>
+
                 <p className="text-xl mt-4 font-semibold text-gray-900">
-                  EaseShopping Dashboard
+                  EaseShopping
                 </p>
                 <p className="mt-3 text-base text-gray-500">
                   A multi-vendor e-commerce system. It is a platform that allows
@@ -181,10 +203,8 @@ const Works = () => {
                     delivering a superior shopping experience to users.
                   </li>
                 </ul>
-                <div className="flex items-center gap-2 mt-6 space-y-4">
-                  <p className="font-medium text-gray-700 mt-2">
-                    Technologies:{" "}
-                  </p>
+                <div className="flex items-center gap-2 mt-6">
+                  <p className="font-medium text-gray-700">Technologies: </p>
                   <p className="space-x-2">
                     <span className="border px-2 py-2 rounded-md shadow text-gray-700">
                       Next.js

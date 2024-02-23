@@ -8,6 +8,7 @@ const Banner = () => {
         <Image
           style={{ borderRadius: "10%", height: 150, objectFit: "cover" }}
           height={200}
+          content="responsive"
           width={200}
           alt="rafin"
           src="https://i.ibb.co/S7ymFJm/1707917711838.jpg"
