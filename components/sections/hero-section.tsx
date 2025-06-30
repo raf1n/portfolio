@@ -117,7 +117,7 @@ export function HeroSection({scrollToSection}: HeroSectionProps) {
                   onClick={() => scrollToSection("projects")}
                 >
                   <ExternalLink className="w-5 h-5 mr-2"/>
-                  View Work
+                  View Works
                 </Button>
               </motion.div>
 
