@@ -69,7 +69,10 @@ export function ContactSection() {
                       className="bg-background/50 border-border/50 font-mono text-sm focus:border-primary/50 transition-colors"
                       value={formState.name}
                       onChange={(e) =>
-                        setFormState({ ...formState, name: e.target.value })
+                        setFormState((prev) => ({
+                          ...prev,
+                          name: e.target.value,
+                        }))
                       }
                       required
                     />
@@ -85,7 +88,10 @@ export function ContactSection() {
                       className="bg-background/50 border-border/50 font-mono text-sm focus:border-primary/50 transition-colors"
                       value={formState.email}
                       onChange={(e) =>
-                        setFormState({ ...formState, email: e.target.value })
+                        setFormState((prev) => ({
+                          ...prev,
+                          email: e.target.value,
+                        }))
                       }
                       required
                     />
@@ -100,7 +106,10 @@ export function ContactSection() {
                       className="bg-background/50 border-border/50 font-mono text-sm min-h-[150px] focus:border-primary/50 transition-colors"
                       value={formState.message}
                       onChange={(e) =>
-                        setFormState({ ...formState, message: e.target.value })
+                        setFormState((prev) => ({
+                          ...prev,
+                          message: e.target.value,
+                        }))
                       }
                       required
                     />

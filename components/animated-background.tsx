@@ -3,9 +3,53 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+}
+
+const DARK_COLORS = ["#00F0FF", "#FFD700", "#BC13FE"] as const;
+const LIGHT_COLORS = ["#0891B2", "#D97706", "#64748B"] as const;
+const CONNECTION_DISTANCE = 120;
+const PARTICLE_DENSITY = 20000;
+
+function createParticle(
+  width: number,
+  height: number,
+  colors: readonly string[],
+): Particle {
+  return {
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    size: Math.random() * 2 + 0.5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  };
+}
+
+function updateParticle(particle: Particle, width: number, height: number) {
+  particle.x += particle.vx;
+  particle.y += particle.vy;
+
+  if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+  if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+}
+
+function drawParticle(ctx: CanvasRenderingContext2D, particle: Particle) {
+  ctx.beginPath();
+  ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+  ctx.fillStyle = particle.color;
+  ctx.fill();
+}
+
 export function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { theme, resolvedTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -15,64 +59,26 @@ export function AnimatedBackground() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let particles: Particle[] = [];
 
-    // Determine colors based on current theme
     const isDark = resolvedTheme === "dark";
-
-    const darkColors = ["#00F0FF", "#FFD700", "#BC13FE"]; // Cyan, Gold, Purple
-    const lightColors = ["#0891B2", "#D97706", "#64748B"]; // Teal, Amber, Slate
-
-    const colors = isDark ? darkColors : lightColors;
-
-    class Particle {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      color: string;
-
-      constructor() {
-        this.x = Math.random() * canvas!.width;
-        this.y = Math.random() * canvas!.height;
-        this.vx = (Math.random() - 0.5) * 0.3;
-        this.vy = (Math.random() - 0.5) * 0.3;
-        this.size = Math.random() * 2 + 0.5;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > canvas!.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas!.height) this.vy *= -1;
-      }
-
-      draw() {
-        ctx!.beginPath();
-        ctx!.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx!.fillStyle = this.color;
-        ctx!.fill();
-      }
-    }
-
-    const init = () => {
-      resize();
-      particles = [];
-      const numberOfParticles = Math.floor(
-        (canvas.width * canvas.height) / 20000,
-      );
-      for (let i = 0; i < numberOfParticles; i++) {
-        particles.push(new Particle());
-      }
-    };
+    const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
 
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
+
+    const initParticles = (): Particle[] => {
+      resize();
+      const count = Math.floor(
+        (canvas.width * canvas.height) / PARTICLE_DENSITY,
+      );
+      return Array.from({ length: count }, () =>
+        createParticle(canvas.width, canvas.height, colors),
+      );
+    };
+
+    let particles = initParticles();
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -83,12 +89,11 @@ export function AnimatedBackground() {
           const dy = particles[i].y - particles[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 120) {
+          if (distance < CONNECTION_DISTANCE) {
             ctx.beginPath();
-            // Dynamic line color based on theme
             const strokeColor = isDark
-              ? `rgba(0, 240, 255, ${0.15 * (1 - distance / 120)})`
-              : `rgba(8, 145, 178, ${0.15 * (1 - distance / 120)})`;
+              ? `rgba(0, 240, 255, ${0.15 * (1 - distance / CONNECTION_DISTANCE)})`
+              : `rgba(8, 145, 178, ${0.15 * (1 - distance / CONNECTION_DISTANCE)})`;
 
             ctx.strokeStyle = strokeColor;
             ctx.lineWidth = 0.3;
@@ -100,22 +105,21 @@ export function AnimatedBackground() {
       }
 
       particles.forEach((particle) => {
-        particle.update();
-        particle.draw();
+        updateParticle(particle, canvas.width, canvas.height);
+        drawParticle(ctx, particle);
       });
 
       animationFrameId = requestAnimationFrame(animate);
     };
 
     window.addEventListener("resize", resize);
-    init();
     animate();
 
     return () => {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [resolvedTheme]); // Re-run when theme changes
+  }, [resolvedTheme]);
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-background transition-colors duration-500">

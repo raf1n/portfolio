@@ -1,16 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Code,
-  Database,
-  Server,
-  Terminal,
-  Cpu,
-  Globe,
-  Layers,
-  Command,
-} from "lucide-react";
+import { Database, Server, Terminal, Cpu, Layers } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const skillsData = [

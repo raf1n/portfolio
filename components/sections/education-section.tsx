@@ -45,7 +45,7 @@ export function EducationSection() {
         <div className="max-w-3xl mx-auto space-y-6">
           {education.map((edu, index) => (
             <motion.div
-              key={index}
+              key={edu.degree}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 }}

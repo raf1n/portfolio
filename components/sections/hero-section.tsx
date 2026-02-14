@@ -13,16 +13,26 @@ import {
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
+const HERO_TITLE = "Full-Stack Software Engineer";
+
+const SOCIAL_LINKS = [
+  { icon: Github, href: "https://github.com/raf1n", label: "GitHub Profile" },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/rahimuddinrafin00",
+    label: "LinkedIn Profile",
+  },
+] as const;
+
 export function HeroSection() {
   const [text, setText] = useState("");
-  const fullText = "Full-Stack Software Engineer";
 
   useEffect(() => {
     let i = 0;
     const interval = setInterval(() => {
-      setText(fullText.slice(0, i));
+      setText(HERO_TITLE.slice(0, i));
       i++;
-      if (i > fullText.length) clearInterval(interval);
+      if (i > HERO_TITLE.length) clearInterval(interval);
     }, 50);
     return () => clearInterval(interval);
   }, []);
@@ -49,8 +59,9 @@ export function HeroSection() {
                 System Online
               </div>
 
-              <h1 className="text-6xl lg:text-8xl font-display font-bold leading-tight mb-4">
-                RAHIM <br />
+              <h1 className="text-4xl lg:text-6xl font-display font-bold leading-tight mb-4">
+                RAHIM UDDIN
+                <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary relative animate-gradient-x bg-[length:200%_auto]">
                   RAFIN
                   <span className="absolute -inset-1 blur-xl bg-primary/20 -z-10"></span>
@@ -94,24 +105,14 @@ export function HeroSection() {
               transition={{ delay: 0.5 }}
               className="flex gap-6 pt-4"
             >
-              {[
-                { icon: Github, href: "https://github.com/raf1n" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/rahimuddinrafin00",
-                },
-              ].map((social, index) => (
+              {SOCIAL_LINKS.map((social) => (
                 <a
-                  key={index}
+                  key={social.href}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors transform hover:scale-110"
-                  aria-label={
-                    social.href.includes("github")
-                      ? "GitHub Profile"
-                      : "LinkedIn Profile"
-                  }
+                  aria-label={social.label}
                 >
                   <social.icon className="w-6 h-6" />
                 </a>

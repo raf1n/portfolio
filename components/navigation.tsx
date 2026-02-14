@@ -1,25 +1,37 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionTemplate,
+} from "framer-motion";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
 export function Navigation() {
   const { scrollY } = useScroll();
-  const [activeSection, setActiveSection] = useState("");
 
   // Transform background opacity based on scroll
   const bgOpacity = useTransform(scrollY, [0, 100], [0, 0.8]);
   const borderOpacity = useTransform(scrollY, [0, 100], [0, 0.2]);
 
-  const navItems = ["About", "Experience", "Skills", "Projects", "Contact"];
+  const bgColor = useMotionTemplate`rgba(11, 12, 16, ${bgOpacity})`;
+  const borderColor = useMotionTemplate`rgba(102, 252, 241, ${borderOpacity})`;
+
+  const navItems = [
+    "About",
+    "Experience",
+    "Skills",
+    "Projects",
+    "Contact",
+  ] as const;
 
   return (
     <motion.nav
       style={{
-        backgroundColor: `rgba(11, 12, 16, ${bgOpacity})`,
-        borderColor: `rgba(102, 252, 241, ${borderOpacity})`,
+        backgroundColor: bgColor,
+        borderColor: borderColor,
       }}
       className="fixed top-0 left-0 right-0 z-50 border-b border-transparent backdrop-blur-md transition-all duration-300"
       initial={{ y: -100 }}
