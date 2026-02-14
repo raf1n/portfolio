@@ -27,6 +27,24 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Rahim Uddin Rafin",
+              url: "https://rahimrafin.com",
+              jobTitle: "Software Engineer",
+              sameAs: [
+                "https://github.com/raf1n",
+                "https://www.linkedin.com/in/rahimuddinrafin00",
+              ],
+            }),
+          }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >

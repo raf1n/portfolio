@@ -13,11 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
-interface HeroSectionProps {
-  scrollToSection: (sectionId: string) => void;
-}
-
-export function HeroSection({ scrollToSection }: HeroSectionProps) {
+export function HeroSection() {
   const [text, setText] = useState("");
   const fullText = "Full-Stack Software Engineer";
 
@@ -68,30 +64,29 @@ export function HeroSection({ scrollToSection }: HeroSectionProps) {
               </div>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex flex-wrap gap-4"
-            >
+            <div className="flex flex-wrap gap-4">
               <Button
                 size="lg"
                 className="bg-primary text-background hover:bg-primary/90 hover:scale-105 transition-all duration-300 font-mono"
-                onClick={() => scrollToSection("projects")}
+                asChild
               >
-                <Terminal className="w-4 h-4 mr-2" />
-                View_Projects.exe
+                <a href="#projects" aria-label="View my projects">
+                  <Terminal className="w-4 h-4 mr-2" />
+                  View_Projects.exe
+                </a>
               </Button>
               <Button
                 variant="outline"
                 size="lg"
                 className="border-primary/50 text-primary hover:bg-primary/10 font-mono"
-                onClick={() => scrollToSection("contact")}
+                asChild
               >
-                <Mail className="w-4 h-4 mr-2" />
-                Contact_Me
+                <a href="#contact" aria-label="Contact me">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Contact_Me
+                </a>
               </Button>
-            </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0 }}
@@ -112,6 +107,11 @@ export function HeroSection({ scrollToSection }: HeroSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors transform hover:scale-110"
+                  aria-label={
+                    social.href.includes("github")
+                      ? "GitHub Profile"
+                      : "LinkedIn Profile"
+                  }
                 >
                   <social.icon className="w-6 h-6" />
                 </a>

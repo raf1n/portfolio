@@ -1,4 +1,3 @@
-"use client";
 import { Navigation } from "@/components/navigation";
 import { AnimatedBackground } from "@/components/animated-background";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -10,15 +9,11 @@ import { EducationSection } from "@/components/sections/education-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default function Portfolio() {
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground overflow-hidden transition-colors duration-300 relative">
       <AnimatedBackground />
-      <Navigation scrollToSection={scrollToSection} />
-      <HeroSection scrollToSection={scrollToSection} />
+      <Navigation />
+      <HeroSection />
       <AboutSection />
       <ExperienceSection />
       <SkillsSection />
