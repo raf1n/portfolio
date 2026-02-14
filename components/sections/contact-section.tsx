@@ -1,90 +1,178 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Send, Terminal, Mail, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export function ContactSection() {
-  return (
-    <section id="contact" className="py-20 relative">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent dark:from-purple-400 dark:to-cyan-400">
-            Get In Touch
-          </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities and interesting projects. Let's connect and build something
-            amazing together!
-          </p>
-        </motion.div>
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setIsSubmitting(false);
+    alert("Transmission Sent!");
+    setFormState({ name: "", email: "", message: "" });
+  };
+
+  return (
+    <section
+      id="contact"
+      className="py-32 relative overflow-hidden bg-background"
+    >
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
-          className="max-w-2xl mx-auto"
+          className="max-w-4xl mx-auto"
         >
-          <Card className="bg-white/50 border-slate-200 backdrop-blur-sm dark:bg-slate-800/50 dark:border-slate-700">
-            <CardContent className="p-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                    <Mail className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                    <span>rahim.rafin.1@gmail.com</span>
+          <div className="bg-card/30 backdrop-blur-md border border-border rounded-xl overflow-hidden shadow-2xl">
+            {/* Terminal Header */}
+            <div className="bg-secondary/50 p-4 border-b border-border flex justify-between items-center">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+              </div>
+              <div className="font-mono text-xs text-muted-foreground flex items-center gap-2">
+                <Terminal className="w-3 h-3" />
+                secure_contact_protocol.sh
+              </div>
+              <div className="w-16" /> {/* Spacer */}
+            </div>
+
+            <div className="grid md:grid-cols-2">
+              {/* Form Side */}
+              <div className="p-8 border-r border-border/50">
+                <h2 className="text-3xl font-display font-bold mb-6 text-primary">
+                  Init <span className="text-foreground">Contact</span>
+                </h2>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono text-muted-foreground ml-1">
+                      var user_name =
+                    </label>
+                    <Input
+                      placeholder='"John Doe"'
+                      className="bg-background/50 border-border/50 font-mono text-sm focus:border-primary/50 transition-colors"
+                      value={formState.name}
+                      onChange={(e) =>
+                        setFormState({ ...formState, name: e.target.value })
+                      }
+                      required
+                    />
                   </div>
-                  <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                    <Phone className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                    <span>+8801630966217</span>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono text-muted-foreground ml-1">
+                      const user_email =
+                    </label>
+                    <Input
+                      type="email"
+                      placeholder='"john@example.com"'
+                      className="bg-background/50 border-border/50 font-mono text-sm focus:border-primary/50 transition-colors"
+                      value={formState.email}
+                      onChange={(e) =>
+                        setFormState({ ...formState, email: e.target.value })
+                      }
+                      required
+                    />
                   </div>
-                  <div className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                    <MapPin className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                    <span>Chittagong, Bangladesh</span>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono text-muted-foreground ml-1">
+                      function get_message() {"{"}
+                    </label>
+                    <Textarea
+                      placeholder='return "Let us build something incredible together...";'
+                      className="bg-background/50 border-border/50 font-mono text-sm min-h-[150px] focus:border-primary/50 transition-colors"
+                      value={formState.message}
+                      onChange={(e) =>
+                        setFormState({ ...formState, message: e.target.value })
+                      }
+                      required
+                    />
+                    <div className="text-xs font-mono text-muted-foreground ml-1">
+                      {"}"}
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-primary hover:bg-primary/90 text-background font-bold"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <span className="animate-pulse">Transmitting...</span>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 mr-2" /> Execute
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </div>
+
+              {/* Info Side */}
+              <div className="p-8 bg-secondary/10 flex flex-col justify-between">
+                <div>
+                  <div className="mb-8">
+                    <h3 className="font-mono font-bold text-accent mb-4 flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4" /> System_Status
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="bg-background/50 p-4 rounded-lg border border-border/50">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                          <span className="text-xs font-mono text-muted-foreground">
+                            Open for opportunities
+                          </span>
+                        </div>
+                        <p className="text-sm text-foreground">
+                          Currently accepting new contracts and collaboration
+                          requests. Response time: &lt; 24h.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-mono font-bold text-accent mb-4 flex items-center gap-2">
+                      <Mail className="w-4 h-4" /> Direct_Link
+                    </h3>
+                    <a
+                      href="mailto:rahim.rafin.1@gmail.com"
+                      className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors block"
+                    >
+                      rahim.rafin.1@gmail.com
+                    </a>
                   </div>
                 </div>
-                <div className="flex flex-col gap-4">
-                  <Button
-                    className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 transition-all duration-300"
-                    asChild
-                  >
-                    <a href="mailto:rahim.rafin.1@gmail.com">
-                      <Mail className="w-4 h-4 mr-2" />
-                      Send Email
-                    </a>
-                  </Button>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="outline"
-                      className="flex-1 bg-transparent border-purple-500 text-purple-600 hover:bg-purple-500 hover:text-white dark:text-purple-400 dark:hover:text-white transition-all duration-300"
-                      asChild
-                    >
-                      <a href="https://github.com/raf1n" target="_blank" rel="noopener noreferrer">
-                        <Github className="w-4 h-4" />
-                      </a>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      className="flex-1 bg-transparent border-cyan-500 text-cyan-600 hover:bg-cyan-500 hover:text-white dark:text-cyan-400 dark:hover:text-white transition-all duration-300"
-                      asChild
-                    >
-                      <a href="https://www.linkedin.com/in/rahimuddinrafin00" target="_blank" rel="noopener noreferrer">
-                        <Linkedin className="w-4 h-4" />
-                      </a>
-                    </Button>
+
+                <div className="mt-8 pt-8 border-t border-border/50">
+                  <div className="font-mono text-[10px] text-muted-foreground opacity-50">
+                    <p>ENCRYPTION: AES-256</p>
+                    <p>LOCATION: Chittagong, BD</p>
+                    <p>IP: 127.0.0.1 (Local)</p>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

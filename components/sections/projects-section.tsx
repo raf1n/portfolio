@@ -1,288 +1,140 @@
-"use client"
+"use client";
 
-import {motion} from "framer-motion"
-import {ExternalLink, Github, ArrowUpRight, Sparkles} from "lucide-react"
-import {Button} from "@/components/ui/button"
-import {Badge} from "@/components/ui/badge"
+import { motion } from "framer-motion";
+import { ExternalLink, Github, Terminal, Folder } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const projects = [
   {
     title: "EaseShopping",
-    subtitle: "E-Commerce Platform",
+    category: "E-Commerce_Platform",
     description:
-      "A comprehensive full-stack e-commerce solution featuring advanced admin dashboard, real-time inventory management, and secure payment processing.",
-    image: "/placeholder.svg?height=400&width=600",
-    technologies: ["Next.js", "Nest.js", "MongoDB", "Tailwind CSS", "SSLCommerz", "Firebase"],
-    features: [
-      "Real-time inventory management",
-      "Advanced admin dashboard",
-      "Secure payment gateway integration",
-      "MongoDB aggregation pipelines",
-    ],
-    links: {
-      live: "#",
-      github: "#",
-      admin: "#",
-    },
+      "Full-stack e-commerce solution with real-time inventory and admin dashboard.",
+    tech: ["Next.js", "Nest.js", "MongoDB", "Tailwind"],
+    stats: { users: "1K+", uptime: "99.9%" },
     featured: true,
-    stats: {
-      users: "1K+",
-      transactions: "5K+",
-      uptime: "99.9%",
-    },
   },
   {
     title: "Movie API",
-    subtitle: "Media Management System",
+    category: "Backend_System",
     description:
-      "Streamlined API for managing movie and TV show data with secure authentication and role-based access control.",
-    image: "/placeholder.svg?height=300&width=400",
-    technologies: ["Node.js", "Nest.js", "MongoDB", "JWT", "Docker"],
-    features: ["RESTful API design", "JWT authentication", "Role-based access control", "Docker containerization"],
-    links: {
-      live: "#",
-      github: "#",
-    },
-    stats: {
-      endpoints: "25+",
-      requests: "10K+",
-      response: "<100ms",
-    },
+      "High-performance API for media management with RBAC and JWT auth.",
+    tech: ["Node.js", "Docker", "Redis", "Postgres"],
+    stats: { reqs: "10K/day", latency: "<50ms" },
+    featured: false,
   },
   {
     title: "Re Cell",
-    subtitle: "Reselling Platform",
+    category: "Marketplace",
     description:
-      "Full-stack phone reselling marketplace with separate dashboards for different user roles and integrated payment system.",
-    image: "/placeholder.svg?height=300&width=400",
-    technologies: ["React", "Express.js", "MongoDB", "Stripe", "Firebase"],
-    features: [
-      "Multi-role dashboards",
-      "Stripe payment integration",
-      "Real-time notifications",
-      "Mobile-responsive design",
-    ],
-    links: {
-      live: "#",
-      github: "#",
-    },
-    stats: {
-      listings: "500+",
-      sales: "2K+",
-      rating: "4.8/5",
-    },
+      "Peer-to-peer reselling platform with integrated payment gateway.",
+    tech: ["React", "Firebase", "Stripe", "Express"],
+    stats: { sales: "$50K+", users: "500+" },
+    featured: false,
   },
-]
+];
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-32 relative overflow-hidden">
-      {/* Background decoration */}
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-50/30 to-transparent dark:via-purple-950/30"/>
-
-      <div className="container mx-auto px-6 relative">
+    <section
+      id="projects"
+      className="py-32 relative overflow-hidden bg-background/50"
+    >
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          initial={{opacity: 0, y: 50}}
-          whileInView={{opacity: 1, y: 0}}
-          transition={{duration: 0.8}}
-          viewport={{once: true}}
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <div
-            className="inline-flex items-center gap-2 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Sparkles className="w-4 h-4"/>
-            Featured Work
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/50 bg-primary/10 text-primary font-mono text-sm mb-6">
+            <Folder className="w-4 h-4" />
+            <span className="tracking-widest">PROJECT_DIRECTORY</span>
           </div>
-          <h2 className="text-4xl lg:text-6xl font-bold mb-6">
-            <span
-              className="bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
-              Selected
-            </span>
-            <br/>
-            <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 bg-clip-text text-transparent">
-              Projects
+          <h2 className="text-4xl lg:text-5xl font-display font-bold">
+            Selected{" "}
+            <span className="text-accent underline decoration-accent/30 underline-offset-8">
+              Works
             </span>
           </h2>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-            A showcase of full-stack applications built with modern technologies
-          </p>
         </motion.div>
 
-        <div className="max-w-7xl mx-auto">
-          {/* Featured project */}
-          <motion.div
-            initial={{opacity: 0, y: 50}}
-            whileInView={{opacity: 1, y: 0}}
-            transition={{duration: 0.8}}
-            viewport={{once: true}}
-            className="mb-16"
-          >
-            <div
-              className="relative bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl overflow-hidden group hover:scale-[1.01] transition-all duration-500">
-              <div className="grid lg:grid-cols-2 gap-0">
-                {/* Project image */}
-                <div
-                  className="relative overflow-hidden bg-gradient-to-br from-purple-500/20 to-cyan-500/20 p-8 lg:p-12 flex items-center justify-center min-h-[400px]">
-                  <div className="relative w-full max-w-md">
-                    <div
-                      className="absolute inset-0 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-2xl blur-xl opacity-20"/>
-                    <img
-                      src={projects[0].image || "/placeholder.svg"}
-                      alt={projects[0].title}
-                      className="relative z-10 w-full h-auto rounded-2xl shadow-2xl"
-                    />
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+          {projects.map((project, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2 }}
+              viewport={{ once: true }}
+              className="group relative"
+            >
+              {/* Holographic Card */}
+              <div className="h-full bg-card/30 backdrop-blur-sm border border-border/50 rounded-xl overflow-hidden hover:border-accent/50 transition-colors duration-300 flex flex-col">
+                {/* Header */}
+                <div className="p-6 border-b border-border/50 bg-secondary/20 flex justify-between items-start">
+                  <div>
+                    <h3 className="text-xl font-bold font-display text-foreground group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <span className="text-xs font-mono text-muted-foreground mt-1 block">
+                      {project.category}
+                    </span>
                   </div>
+                  <Terminal className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
 
-                {/* Project details */}
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  <div className="space-y-6">
-                    <div>
-                      <div
-                        className="flex items-center gap-2 text-sm text-purple-600 dark:text-purple-400 font-medium mb-2">
-                        <Sparkles className="w-4 h-4"/>
-                        Featured Project
-                      </div>
-                      <h3 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-2">
-                        {projects[0].title}
-                      </h3>
-                      <p className="text-lg text-slate-600 dark:text-slate-400 mb-4">{projects[0].subtitle}</p>
-                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{projects[0].description}</p>
-                    </div>
+                {/* Body */}
+                <div className="p-6 flex-1 flex flex-col">
+                  <p className="text-muted-foreground text-sm mb-6">
+                    {project.description}
+                  </p>
 
-                    {/* Stats */}
-                    <div className="grid grid-cols-3 gap-4">
-                      {Object.entries(projects[0].stats).map(([key, value]) => (
-                        <div key={key} className="text-center">
-                          <div className="text-xl font-bold text-purple-600 dark:text-purple-400">{value}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{key}</div>
+                  <div className="grid grid-cols-2 gap-4 mb-6 bg-background/50 p-3 rounded-lg border border-border/30">
+                    {Object.entries(project.stats).map(([key, value]) => (
+                      <div key={key}>
+                        <div className="text-xs text-muted-foreground uppercase">
+                          {key}
                         </div>
-                      ))}
-                    </div>
+                        <div className="text-sm font-mono font-bold text-accent">
+                          {value}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
 
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2">
-                      {projects[0].technologies.map((tech) => (
+                  <div className="mt-auto">
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.tech.map((t) => (
                         <Badge
-                          key={tech}
-                          variant="secondary"
-                          className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          key={t}
+                          variant="outline"
+                          className="text-[10px] font-mono border-primary/20 text-primary/80"
                         >
-                          {tech}
+                          {t}
                         </Badge>
                       ))}
                     </div>
 
-                    {/* Links */}
                     <div className="flex gap-3">
                       <Button
-                        className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white">
-                        <ExternalLink className="w-4 h-4 mr-2"/>
-                        Live Demo
+                        size="sm"
+                        className="w-full bg-primary/10 hover:bg-primary/20 text-primary border border-primary/50"
+                      >
+                        <ExternalLink className="w-3 h-3 mr-2" /> Demo
                       </Button>
-                      <Button variant="outline" className="border-slate-200 dark:border-slate-700 bg-transparent">
-                        <Github className="w-4 h-4 mr-2"/>
-                        Code
+                      <Button size="sm" variant="outline" className="w-full">
+                        <Github className="w-3 h-3 mr-2" /> Code
                       </Button>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
-
-          {/* Other projects grid */}
-          <div className="grid lg:grid-cols-2 gap-8">
-            {projects.slice(1).map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{opacity: 0, y: 50}}
-                whileInView={{opacity: 1, y: 0}}
-                transition={{duration: 0.6, delay: index * 0.2}}
-                viewport={{once: true}}
-                className="group"
-              >
-                <div
-                  className="relative bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl overflow-hidden hover:scale-[1.02] transition-all duration-500 h-full">
-                  {/* Project image */}
-                  <div
-                    className="relative overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 p-6 min-h-[200px] flex items-center justify-center">
-                    <img
-                      src={project.image || "/placeholder.svg"}
-                      alt={project.title}
-                      className="w-full h-auto rounded-xl shadow-lg"
-                    />
-                    <div className="absolute top-4 right-4">
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800"
-                      >
-                        <ArrowUpRight className="w-4 h-4"/>
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Project details */}
-                  <div className="p-6 space-y-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{project.title}</h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{project.subtitle}</p>
-                      <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Stats */}
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      {Object.entries(project.stats).map(([key, value]) => (
-                        <div key={key}>
-                          <div className="text-sm font-bold text-cyan-600 dark:text-cyan-400">{value}</div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 capitalize">{key}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-1">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <Badge
-                          key={tech}
-                          variant="secondary"
-                          className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <Badge
-                          variant="secondary"
-                          className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                        >
-                          +{project.technologies.length - 4}
-                        </Badge>
-                      )}
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="outline" className="flex-1 text-xs bg-transparent">
-                        <ExternalLink className="w-3 h-3 mr-1"/>
-                        Demo
-                      </Button>
-                      <Button size="sm" variant="outline" className="flex-1 text-xs bg-transparent">
-                        <Github className="w-3 h-3 mr-1"/>
-                        Code
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
