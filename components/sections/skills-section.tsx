@@ -14,7 +14,7 @@ const skillsData = [
     bg: "bg-amber-500/10",
   },
   {
-    category: "Frontend_Architecture",
+    category: "Frontend",
     icon: Layers,
     skills: [
       "React.js",
@@ -40,7 +40,7 @@ const skillsData = [
   {
     category: "Database_&_Cloud",
     icon: Database,
-    skills: ["MongoDB", "PostgreSQL", "Redis", "AWS", "Firebase"],
+    skills: ["MongoDB", "PostgreSQL", "Redis", "AWS", "Docker", "Firebase"],
     color: "text-pink-400",
     border: "border-pink-500/50",
     bg: "bg-pink-500/10",

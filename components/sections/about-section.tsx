@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { User, Code, Heart, Sparkles } from "lucide-react";
+import { Code, Heart, Sparkles } from "lucide-react";
+import Image from "next/image";
 
 export function AboutSection() {
   return (
@@ -21,8 +22,15 @@ export function AboutSection() {
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-tr from-primary to-accent rounded-2xl blur-xl opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
               <div className="relative bg-card border border-border rounded-2xl p-2 rotate-3 group-hover:rotate-0 transition-transform duration-500">
-                <div className="aspect-square bg-muted rounded-xl bg-slate-800 flex items-center justify-center">
-                  <User className="w-24 h-24 text-muted-foreground" />
+                <div className="aspect-square rounded-xl overflow-hidden">
+                  <Image
+                    src="/me.PNG"
+                    alt="Rahim Uddin Rafin"
+                    width={400}
+                    height={400}
+                    className="object-cover w-full h-full"
+                    priority
+                  />
                 </div>
 
                 {/* Decorative Elements */}

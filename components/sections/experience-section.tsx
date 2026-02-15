@@ -10,8 +10,11 @@ const experiences = [
     role: "Software_Engineer",
     period: "March 2024 - Present",
     location: "Dhaka, Bangladesh (Remote)",
-    description:
-      "Engineered and optimized a React.js + NestJS-based MIS system for Bangladesh Red Crescent Society, reducing database query execution time by 50% and improving API response speed by 80%. Developed real-time interactive dashboards using React Query, improving system efficiency by 30%. Integrated PostgreSQL indexing and caching strategies, ensuring smooth handling of 100K+ records.",
+    highlights: [
+      "Architected an MIS platform for Bangladesh Red Crescent Society, cut query times by 50%, boosted API speed by 80%",
+      "Built real-time dashboards with React Query, driving a 30% gain in system throughput",
+      "Implemented PostgreSQL indexing & Redis caching to handle 100K+ records seamlessly",
+    ],
     tech: [
       "TypeScript",
       "React.js",
@@ -28,8 +31,11 @@ const experiences = [
     role: "Junior_MERN_Stack_Developer",
     period: "August 2023 - December 2023",
     location: "Dhaka, Bangladesh (Onsite)",
-    description:
-      "Led full-stack development of HRM and management dashboards, leveraging Next.js, Tailwind, and Redux Toolkit, improving UI responsiveness by 25%. Developed and optimized Express.js APIs with MongoDB Aggregation Pipelines, reducing query execution time by 40%. Integrated Trusted Web Activities (TWA) using React Native WebView.",
+    highlights: [
+      "Spearheaded HRM dashboard development, improved UI responsiveness by 25%",
+      "Optimized Express.js APIs with MongoDB aggregation, slashing query time by 40%",
+      "Shipped a TWA integration via React Native WebView for enhanced mobile UX",
+    ],
     tech: [
       "Next.js",
       "Tailwind",
@@ -45,8 +51,11 @@ const experiences = [
     role: "Full_Stack_Developer_Intern",
     period: "December 2022 - May 2023",
     location: "Chittagong, Bangladesh (Onsite)",
-    description:
-      "Built a full-stack e-commerce platform using Next.js, Nest.js, Redux, and MongoDB, handling thousands of transactions efficiently. Designed a role-based access control (RBAC) system, ensuring secure authentication with JWT and Firebase.",
+    highlights: [
+      "Built a production e-commerce platform processing thousands of transactions",
+      "Designed an RBAC auth system with JWT & Firebase for secure access control",
+      "Gained hands-on experience with Next.js, Nest.js, and MongoDB pipelines",
+    ],
     tech: [
       "Next.js",
       "Nest.js",
@@ -110,9 +119,19 @@ export function ExperienceSection() {
                   </div>
                 </div>
 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {exp.description}
-                </p>
+                <ul className="space-y-2 mb-6">
+                  {exp.highlights.map((point, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-muted-foreground text-sm leading-relaxed"
+                    >
+                      <span className="text-primary font-mono mt-0.5 shrink-0">
+                        ▹
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="flex flex-wrap gap-2">
                   {exp.tech.map((t) => (
