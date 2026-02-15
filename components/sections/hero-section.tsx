@@ -89,7 +89,7 @@ export function HeroSection() {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-primary/50 text-primary hover:bg-primary/10 font-mono"
+                className="border-primary/50 text-primary hover:bg-primary/10 hover:text-primary/70 font-mono"
                 asChild
               >
                 <a href="#contact" aria-label="Contact me">

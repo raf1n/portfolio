@@ -5,19 +5,25 @@ import { GraduationCap, Calendar, Award } from "lucide-react";
 
 const education = [
   {
-    school: "University_of_Technology",
-    degree: "B.Sc_in_Computer_Science",
-    period: "2016 - 2020",
-    description:
-      "Specialized in Software Engineering and Artificial Intelligence. Graduated with Honors.",
+    school: "International_Islamic_University_Chittagong",
+    degree: "B.Sc_in_Computer_Science_&_Engineering",
+    period: "2018 - 2022",
+    description: "",
   },
-  {
-    school: "Tech_Institute",
-    degree: "Full_Stack_Certification",
-    period: "2020",
-    description:
-      "Intensive bootcamp focused on modern web technologies: React, Node.js, and Cloud Infrastructure.",
-  },
+  // {
+  //   school: "Islamia_University_College",
+  //   degree: "Higher_Secondary_School_Certificate",
+  //   period: "2015 - 2017",
+  //   description:
+  //     "Higher Secondary School Certificate in Science. GPA 3.67 out of 5.00.",
+  // },
+  // {
+  //   school: "Bangladesh_Bank_Colony_High_School",
+  //   degree: "Secondary_School_Certificate",
+  //   period: "2013 - 2015",
+  //   description:
+  //     "Secondary School Certificate in Science. GPA 4.94 out of 5.00.",
+  // },
 ];
 
 export function EducationSection() {

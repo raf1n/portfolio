@@ -6,15 +6,24 @@ import { Badge } from "@/components/ui/badge";
 
 const skillsData = [
   {
+    category: "Languages",
+    icon: Cpu,
+    skills: ["C++", "JavaScript (ES6+)", "TypeScript"],
+    color: "text-amber-400",
+    border: "border-amber-500/50",
+    bg: "bg-amber-500/10",
+  },
+  {
     category: "Frontend_Architecture",
     icon: Layers,
     skills: [
       "React.js",
       "Next.js",
-      "TypeScript",
       "Tailwind CSS",
       "Redux",
-      "Framer Motion",
+      "RTK",
+      "React Query",
+      "Material UI",
     ],
     color: "text-cyan-400",
     border: "border-cyan-500/50",
@@ -23,14 +32,7 @@ const skillsData = [
   {
     category: "Backend_Systems",
     icon: Server,
-    skills: [
-      "Node.js",
-      "Express",
-      "Nest.js",
-      "GraphQL",
-      "REST APIs",
-      "Microservices",
-    ],
+    skills: ["Node.js", "Express.js", "Nest.js", "REST APIs"],
     color: "text-purple-400",
     border: "border-purple-500/50",
     bg: "bg-purple-500/10",
@@ -38,15 +40,33 @@ const skillsData = [
   {
     category: "Database_&_Cloud",
     icon: Database,
-    skills: ["MongoDB", "PostgreSQL", "Redis", "AWS", "Docker", "Firebase"],
+    skills: ["MongoDB", "PostgreSQL", "Redis", "AWS", "Firebase"],
     color: "text-pink-400",
     border: "border-pink-500/50",
     bg: "bg-pink-500/10",
   },
   {
+    category: "Security_&_Auth",
+    icon: Terminal,
+    skills: ["JWT", "OAuth", "RBAC"],
+    color: "text-red-400",
+    border: "border-red-500/50",
+    bg: "bg-red-500/10",
+  },
+  {
     category: "DevOps_&_Tools",
     icon: Terminal,
-    skills: ["Git", "CI/CD", "Linux", "Nginx", "Jest", "Postman"],
+    skills: [
+      "Git",
+      "Vercel",
+      "Docker",
+      "Postman",
+      "CI/CD",
+      "Caching",
+      "Jira",
+      "Trello",
+      "ClickUp",
+    ],
     color: "text-emerald-400",
     border: "border-emerald-500/50",
     bg: "bg-emerald-500/10",
@@ -83,7 +103,7 @@ export function SkillsSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {skillsData.map((category, index) => (
             <motion.div
               key={category.category}

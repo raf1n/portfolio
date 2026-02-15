@@ -51,16 +51,17 @@ export function AboutSection() {
 
               <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed text-lg">
                 <p>
-                  I am a passionate Software Engineer with a deep love for
-                  building scalable, high-performance applications. My journey
-                  began with a curiosity for how things work under the hood,
-                  leading me to master the art of full-stack development.
+                  Versatile Software Engineer skilled in frontend and backend
+                  development, scalable system design, and performance
+                  optimization. Passionate about solving complex problems and
+                  building efficient, user-centric software solutions in a
+                  collaborative environment.
                 </p>
                 <p>
-                  When I'm not coding, you can find me exploring new
-                  technologies, contributing to open-source, or gaming. I
-                  believe in the power of code to solve real-world problems and
-                  creating digital experiences that leave a lasting impact.
+                  When I'm not coding, I stay informed by actively browsing
+                  platforms like Dev Community and Medium. I'm also passionate
+                  about Machine Learning & Data Mining, and I believe in the
+                  power of code to solve real-world problems.
                 </p>
               </div>
 
@@ -70,7 +71,7 @@ export function AboutSection() {
                     Location
                   </h3>
                   <p className="text-foreground font-display font-bold">
-                    Chittagong, BD
+                    Bangladesh
                   </p>
                 </div>
                 <div className="bg-background/50 border border-border/50 p-4 rounded-lg hover:border-accent/50 transition-colors">

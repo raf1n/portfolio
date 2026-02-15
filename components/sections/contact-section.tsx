@@ -14,6 +14,7 @@ export function ContactSection() {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,8 +22,9 @@ export function ContactSection() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 2000));
     setIsSubmitting(false);
-    alert("Transmission Sent!");
+    setIsSubmitted(true);
     setFormState({ name: "", email: "", message: "" });
+    setTimeout(() => setIsSubmitted(false), 4000);
   };
 
   return (
@@ -131,6 +133,17 @@ export function ContactSection() {
                       </>
                     )}
                   </Button>
+
+                  {isSubmitted && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="flex items-center gap-2 text-sm font-mono text-green-500 bg-green-500/10 border border-green-500/30 rounded-lg px-4 py-3"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-green-500" />
+                      Transmission sent successfully!
+                    </motion.div>
+                  )}
                 </form>
               </div>
 
