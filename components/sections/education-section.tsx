@@ -5,8 +5,8 @@ import { GraduationCap, Calendar, Award } from "lucide-react";
 
 const education = [
   {
-    school: "International_Islamic_University_Chittagong",
-    degree: "B.Sc_in_Computer_Science_&_Engineering",
+    school: "International Islamic University Chittagong",
+    degree: "B.Sc in Computer Science & Engineering",
     period: "2018 - 2022",
     description: "",
   },
@@ -58,12 +58,12 @@ export function EducationSection() {
               viewport={{ once: true }}
               className="bg-card/40 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:border-accent/30 hover:bg-card/60 transition-all duration-300 group"
             >
-              <div className="flex flex-col md:flex-row justify-between gap-4 mb-2">
-                <div>
-                  <h3 className="text-lg font-bold font-display text-primary group-hover:text-accent transition-colors">
+              <div className="flex flex-col md:flex-row justify-between gap-4 mb-2 min-w-0">
+                <div className="min-w-0">
+                  <h3 className="text-lg font-bold font-display text-primary group-hover:text-accent transition-colors break-words">
                     {edu.degree}
                   </h3>
-                  <div className="font-mono text-sm text-muted-foreground">
+                  <div className="font-mono text-sm text-muted-foreground break-words">
                     @{edu.school}
                   </div>
                 </div>
