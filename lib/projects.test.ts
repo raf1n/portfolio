@@ -1,0 +1,115 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { loadProjects, parseProject } from "@/lib/projects";
+
+const story = {
+  title: "A story",
+  problem: "A problem.",
+  decision: "A decision.",
+  tradeOff: "A trade-off.",
+  result: "A result.",
+};
+
+function validProject(overrides: Record<string, unknown> = {}) {
+  return {
+    slug: "sample-app",
+    name: "Sample App",
+    tagline: "A sample project.",
+    type: "personal",
+    period: { start: "2026-01" },
+    featured: true,
+    order: 1,
+    role: "Developer",
+    overview: ["One paragraph."],
+    stack: ["TypeScript"],
+    stories: [story, story],
+    images: [],
+    links: {},
+    ...overrides,
+  };
+}
+
+const image = { src: "/projects/sample-app/home.png", alt: "Home page" };
+
+describe("parseProject", () => {
+  it("returns a valid project", () => {
+    const project = parseProject("sample-app.json", validProject({ images: [image] }));
+    expect(project.name).toBe("Sample App");
+    expect(project.images).toEqual([image]);
+  });
+
+  it("rejects a Systech project with an image, naming the file", () => {
+    const raw = validProject({
+      type: "employer",
+      organisation: "Systech Digital",
+      images: [image],
+    });
+    expect(() => parseProject("sample-app.json", raw)).toThrow(
+      /sample-app\.json[\s\S]*Systech/,
+    );
+  });
+
+  it("rejects a slug that differs from the filename", () => {
+    expect(() => parseProject("other.json", validProject())).toThrow(/other\.json[\s\S]*slug/);
+  });
+
+  it("rejects more own commits than total commits", () => {
+    const raw = validProject({ commits: { own: 5, total: 4 }, countedOn: "2026-12-26" });
+    expect(() => parseProject("sample-app.json", raw)).toThrow(/commits\.own/);
+  });
+
+  it("rejects commits without a count date", () => {
+    const raw = validProject({ commits: { own: 4, total: 5 } });
+    expect(() => parseProject("sample-app.json", raw)).toThrow(/countedOn/);
+  });
+
+  it("rejects scale without a count date", () => {
+    const raw = validProject({ scale: [{ label: "Endpoints", value: "about 40" }] });
+    expect(() => parseProject("sample-app.json", raw)).toThrow(/countedOn/);
+  });
+
+  it("rejects a featured project with fewer than two stories", () => {
+    expect(() =>
+      parseProject("sample-app.json", validProject({ stories: [story] })),
+    ).toThrow(/stories/);
+  });
+
+  it("rejects an image outside the project's own folder", () => {
+    const raw = validProject({ images: [{ ...image, src: "/projects/other/home.png" }] });
+    expect(() => parseProject("sample-app.json", raw)).toThrow(/\/projects\/sample-app\//);
+  });
+
+  it("rejects unknown keys", () => {
+    expect(() =>
+      parseProject("sample-app.json", validProject({ internalNotes: "x" })),
+    ).toThrow(/internalNotes/);
+  });
+});
+
+describe("loadProjects", () => {
+  let dir: string;
+  beforeEach(() => {
+    dir = mkdtempSync(path.join(os.tmpdir(), "projects-"));
+  });
+  afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+  const write = (slug: string, overrides: Record<string, unknown>) =>
+    writeFileSync(
+      path.join(dir, `${slug}.json`),
+      JSON.stringify(validProject({ slug, ...overrides })),
+    );
+
+  it("sorts by order, then name", () => {
+    write("a", { name: "Zeta", order: 2 });
+    write("b", { name: "Alpha", order: 2 });
+    write("c", { name: "Omega", order: 1 });
+    expect(loadProjects(dir).map((p) => p.name)).toEqual(["Omega", "Alpha", "Zeta"]);
+  });
+
+  it("names the file when the JSON is broken", () => {
+    writeFileSync(path.join(dir, "broken.json"), "{");
+    expect(() => loadProjects(dir)).toThrow(/broken\.json/);
+  });
+});
