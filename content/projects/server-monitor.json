@@ -1,0 +1,57 @@
+{
+  "slug": "server-monitor",
+  "name": "Server Monitor",
+  "tagline": "Self-hosted monitoring for several servers, with alerts that stay calm.",
+  "type": "personal",
+  "period": {
+    "start": "2026-06"
+  },
+  "featured": true,
+  "order": 6,
+  "role": "Sole developer",
+  "overview": [
+    "Server Monitor watches several servers from one place. It tracks CPU, memory, disk, network, Docker containers and PM2 processes.",
+    "I built it as a personal project that runs on my own hosting. I wanted alerts I could trust, not a stream of noise."
+  ],
+  "stack": [
+    "NestJS",
+    "React",
+    "TimescaleDB",
+    "Redis",
+    "BullMQ",
+    "Socket.IO"
+  ],
+  "commits": {
+    "own": 57,
+    "total": 57
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 40"
+    },
+    {
+      "label": "Test files",
+      "value": "23"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Alerts that do not flap",
+      "problem": "A server's CPU can jump for a few seconds and settle again. An alert for every jump teaches people to ignore alerts.",
+      "decision": "A value must stay high for a set time before an alert starts, and stay low before it clears. Each incident sends at most one warning, one escalation and one recovery message. Late or repeated readings are ignored, and a long gap restarts the timer.",
+      "tradeOff": "Alerts arrive slightly later than they would with a simple limit.",
+      "result": "A short spike sends nothing, and one incident sends three messages at most."
+    },
+    {
+      "title": "Retries without duplicate data",
+      "problem": "Jobs that save readings can fail halfway and run again. Without care, the same reading would be saved twice.",
+      "decision": "I made each pair of server and timestamp unique in the database, so a repeated job adds nothing. I also process readings one at a time, so the alert state stays correct.",
+      "tradeOff": "Working one at a time limits how many readings the system can handle.",
+      "result": "A failed job can run again safely."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

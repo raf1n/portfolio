@@ -2,7 +2,13 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { loadProjects, parseProject } from "@/lib/projects";
+import {
+  getFeaturedProjects,
+  getProject,
+  getProjects,
+  loadProjects,
+  parseProject,
+} from "@/lib/projects";
 
 const story = {
   title: "A story",
@@ -111,5 +117,32 @@ describe("loadProjects", () => {
   it("names the file when the JSON is broken", () => {
     writeFileSync(path.join(dir, "broken.json"), "{");
     expect(() => loadProjects(dir)).toThrow(/broken\.json/);
+  });
+});
+
+describe("project content", () => {
+  it("has exactly nine featured projects, and every file parses", () => {
+    expect(getFeaturedProjects().map((p) => p.slug)).toEqual([
+      "bdrcs-mis",
+      "celestial-weather",
+      "bd-nid",
+      "done-well",
+      "restro-fx",
+      "server-monitor",
+      "advisory-mesh",
+      "easeshopping",
+      "time-tracker",
+    ]);
+  });
+
+  it("has no images on Systech projects", () => {
+    const systech = getProjects().filter((p) => /systech/i.test(p.organisation ?? ""));
+    expect(systech.length).toBeGreaterThan(0);
+    expect(systech.flatMap((p) => p.images)).toEqual([]);
+  });
+
+  it("finds a project by slug and returns undefined for an unknown one", () => {
+    expect(getProject("done-well")?.name).toBe("Done Well");
+    expect(getProject("does-not-exist")).toBeUndefined();
   });
 });

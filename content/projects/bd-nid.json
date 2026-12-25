@@ -1,0 +1,55 @@
+{
+  "slug": "bd-nid",
+  "name": "BD NID",
+  "tagline": "A service for checking national ID details, paid for with credits.",
+  "type": "employer",
+  "organisation": "Systech Digital",
+  "period": {
+    "start": "2026-09"
+  },
+  "featured": true,
+  "order": 3,
+  "role": "Software engineer, main developer of the API, with work on the web app",
+  "overview": [
+    "BD NID lets customers check national ID details. They buy credits and spend them on checks.",
+    "I wrote most of the API. My focus was making credits and payments fair, even when something outside our control goes wrong."
+  ],
+  "stack": [
+    "NestJS",
+    "PostgreSQL",
+    "React"
+  ],
+  "commits": {
+    "own": 68,
+    "total": 84
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 100"
+    },
+    {
+      "label": "Data models",
+      "value": "about 21"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Fair credits when an outside service fails",
+      "problem": "Each check depends on an outside service that can be slow or unavailable. A customer should not pay for a check that gave no clear answer.",
+      "decision": "I hold the credit first, then run the check with a time limit. Repeated failures pause further calls for a while. I also designed and built a fallback queue in BullMQ. When a direct check failed, a background worker retried it with growing delays, and returned the credit if every retry failed. The outside service proved fast enough for direct checks, so I switched the queue off and kept the simpler path.",
+      "tradeOff": "During an outage, customers get a quick failure instead of a delayed answer.",
+      "result": "If there is no clear answer, the credit is returned exactly once."
+    },
+    {
+      "title": "One live payment attempt per invoice",
+      "problem": "A customer might open the payment page twice, or leave a payment half finished. Two open attempts for one invoice could lead to paying twice.",
+      "decision": "I made the database refuse a second open attempt for the same invoice. A job runs every ten minutes and clears attempts that have died.",
+      "tradeOff": "After an abandoned payment, a customer may have to wait for the next clean-up before trying again.",
+      "result": "Each invoice has at most one open attempt, and an abandoned one does not block the customer for good."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

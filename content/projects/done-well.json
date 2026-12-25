@@ -1,0 +1,56 @@
+{
+  "slug": "done-well",
+  "name": "Done Well",
+  "tagline": "A client portal API for a home services company, kept in step with Jobber.",
+  "type": "client",
+  "period": {
+    "start": "2026-09",
+    "end": "2026-10"
+  },
+  "featured": true,
+  "order": 4,
+  "role": "Sole developer of the API",
+  "overview": [
+    "Done Well is a home services company that runs its work in Jobber, a tool for managing field jobs. This API powers a portal where its clients can follow their requests, quotes, jobs and invoices.",
+    "I built the whole API. The hard part was keeping two systems in agreement when either one can be slow or offline."
+  ],
+  "stack": [
+    "NestJS",
+    "PostgreSQL",
+    "BullMQ",
+    "Redis"
+  ],
+  "commits": {
+    "own": 50,
+    "total": 50
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 45"
+    },
+    {
+      "label": "Data models",
+      "value": "about 16"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Not losing work when Jobber is down",
+      "problem": "A change made in the portal must also reach Jobber. If Jobber is down at that moment, sending the change directly would lose it.",
+      "decision": "I save each outgoing change in our own database first and send it afterwards. Workers skip changes that another worker has already taken. Work left behind by a crash is picked up after five minutes. A change stops after five failed tries.",
+      "tradeOff": "Jobber can be a little behind the portal for a short time.",
+      "result": "The portal keeps working while Jobber is down, and saved changes are sent when it returns, within the five-try limit."
+    },
+    {
+      "title": "Keeping the local copy in step",
+      "problem": "Staff also make changes in Jobber itself. The portal needs to show those changes in terms its own users understand.",
+      "decision": "I put Jobber's updates in a queue and log each one by topic, item and time. Each update is then matched to the portal's own statuses for requests, quotes, jobs and invoices.",
+      "tradeOff": "Every new Jobber status needs a matching rule in the portal.",
+      "result": "The portal has its own clear set of statuses, and there is a log to check when the two systems disagree."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

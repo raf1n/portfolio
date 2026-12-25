@@ -1,0 +1,59 @@
+{
+  "slug": "celestial-weather",
+  "name": "Celestial Weather",
+  "tagline": "A weather platform for Bangladesh with forecasts, cyclone information and alerts by area.",
+  "type": "employer",
+  "organisation": "Systech Digital",
+  "period": {
+    "start": "2025-06"
+  },
+  "featured": true,
+  "order": 2,
+  "role": "Software engineer, main developer of the API, with a large part of the web app",
+  "overview": [
+    "Celestial Weather brings together forecasts, cyclone information and weather stations for Bangladesh. It also handles subscriptions and payments.",
+    "I wrote most of the API and a large part of the web app."
+  ],
+  "stack": [
+    "NestJS",
+    "PostgreSQL",
+    "PostGIS",
+    "BullMQ",
+    "Firebase",
+    "React"
+  ],
+  "commits": {
+    "own": 491,
+    "total": 677
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 250"
+    },
+    {
+      "label": "Data models",
+      "value": "about 36"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Alerts for people inside a drawn area",
+      "problem": "A weather warning often matters to one area, not the whole country. Staff needed a way to reach only the people it affects.",
+      "decision": "Staff draw a shape on a map. I use PostGIS, which adds map features to PostgreSQL, to find the users whose saved location falls inside that shape.",
+      "tradeOff": "An alert is only as accurate as the location each user has saved. Someone who has travelled may be missed.",
+      "result": "Staff can choose any area they can draw. They are not limited to fixed districts."
+    },
+    {
+      "title": "Sending push notifications in bulk",
+      "problem": "One alert may need to reach many phones. Sending them all in a single request would be slow, and one failure could stop the rest.",
+      "decision": "I group phones into batches of 500 and put each batch in a queue. A failed batch is tried up to four times, with a delay between attempts. Delivery is recorded for each person.",
+      "tradeOff": "A retry sends the whole batch again, so some people may get the same alert twice.",
+      "result": "A problem with one batch does not stop the others, and staff have a delivery record for each person."
+    }
+  ],
+  "credits": "The mobile app is a colleague's work.",
+  "images": [],
+  "links": {}
+}

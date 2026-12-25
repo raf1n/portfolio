@@ -1,0 +1,60 @@
+{
+  "slug": "advisory-mesh",
+  "name": "AdvisoryMesh",
+  "tagline": "Shows DevOps teams which published vulnerabilities affect what they run, and what to upgrade first.",
+  "type": "personal",
+  "period": {
+    "start": "2026-11"
+  },
+  "featured": true,
+  "order": 7,
+  "role": "Sole developer",
+  "overview": [
+    "New software vulnerabilities are published all the time, and most of them do not affect any one team. AdvisoryMesh compares published advisories with what a team runs, then suggests what to upgrade first.",
+    "I am building it as a personal project. A wrong \"safe\" is worse than an honest \"I don't know\", and that idea shaped the design."
+  ],
+  "stack": [
+    "NestJS",
+    "Next.js",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ"
+  ],
+  "commits": {
+    "own": 12,
+    "total": 12
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 70"
+    },
+    {
+      "label": "Data models",
+      "value": "about 21"
+    },
+    {
+      "label": "Test files",
+      "value": "39"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Comparing versions correctly across ecosystems",
+      "problem": "To know if a version is affected, you must know which of two versions is newer. Debian, RPM, Maven, Python, Java, the Linux kernel and others each order versions differently.",
+      "decision": "I gave each ecosystem its own comparison rules instead of using one general rule for all of them.",
+      "tradeOff": "This means more code and more tests than one general rule.",
+      "result": "Each package is compared by the rules of its own ecosystem."
+    },
+    {
+      "title": "Never calling the unknown safe",
+      "problem": "Sometimes there is not enough information to decide. If a tool stays quiet about that, people may think they are safe.",
+      "decision": "I gave each match one of four answers: vulnerable, not vulnerable, needs review or unknown. Each answer comes with a reason. Anything the tool cannot check is shown as a blind spot.",
+      "tradeOff": "Users see more items that they need to review themselves.",
+      "result": "The tool shows what it does not know, so a gap is never presented as good news."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "time-tracker",
+  "name": "Time Tracker",
+  "tagline": "Time tracking with a web app and a desktop agent that keeps working offline.",
+  "type": "personal",
+  "period": {
+    "start": "2026-11",
+    "end": "2026-11"
+  },
+  "featured": true,
+  "order": 9,
+  "role": "Sole developer",
+  "overview": [
+    "Time Tracker records working time through a desktop agent and shows it in a web app. An API connects the two.",
+    "I built it as a personal project in November 2026. I focused on one question: what happens to your time entries when the connection drops?"
+  ],
+  "stack": [
+    "NestJS",
+    "React",
+    "Electron",
+    "SQLite",
+    "PostgreSQL"
+  ],
+  "commits": {
+    "own": 4,
+    "total": 4
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 50"
+    },
+    {
+      "label": "Data models",
+      "value": "about 11"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Tracking time without a connection",
+      "problem": "People work on trains and on poor networks. Time tracking should not stop when the internet does.",
+      "decision": "The desktop agent saves each entry on the computer first and sends it later. After each failure it waits longer before trying again. Entries the server rejects are set aside, so they do not block the rest.",
+      "tradeOff": "The web app can be behind until the agent reconnects.",
+      "result": "Tracking continues offline, and one bad entry does not hold up the others."
+    },
+    {
+      "title": "No double entries",
+      "problem": "If the connection drops just after an entry is sent, the agent cannot tell whether it arrived. Sending it again could count the same time twice.",
+      "decision": "I gave each entry its own id, and the database accepts each id only once.",
+      "tradeOff": "The agent has to create and keep an id for every entry before the server has seen it.",
+      "result": "The agent can safely send an entry again whenever it is unsure."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

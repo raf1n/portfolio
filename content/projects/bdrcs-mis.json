@@ -1,0 +1,58 @@
+{
+  "slug": "bdrcs-mis",
+  "name": "BDRCS MIS",
+  "tagline": "A management system for the Bangladesh Red Crescent Society, from volunteers and stock to branch reports.",
+  "type": "employer",
+  "organisation": "Systech Digital",
+  "period": {
+    "start": "2024-03"
+  },
+  "featured": true,
+  "order": 1,
+  "role": "Software engineer, mainly on the API, with regular work on the web app",
+  "overview": [
+    "The Bangladesh Red Crescent Society uses one system to manage its volunteers, members, stock, vehicles, projects and operation plans. Branches also send their monthly reports and feedback through it.",
+    "I have worked on it since March 2024. Most of my work is on the API, and I also build parts of the web app."
+  ],
+  "stack": [
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "TypeORM",
+    "BullMQ",
+    "React"
+  ],
+  "commits": {
+    "own": 1861,
+    "total": 3713
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 1,200"
+    },
+    {
+      "label": "Data models",
+      "value": "about 195"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Large exports without running out of memory",
+      "problem": "Staff need to export large sets of records to Excel. Loading every row at once could use up the server's memory and slow the system for everyone.",
+      "decision": "I moved exports into a queue that runs one at a time. Each job reads 200 rows at a time, continuing from the last id instead of counting past earlier rows. A large export is split into several Excel files and zipped.",
+      "tradeOff": "The user waits for a background job instead of getting the file straight away.",
+      "result": "The server only holds a small batch of rows from the database at any moment, however large the export is."
+    },
+    {
+      "title": "One export per user at a time",
+      "problem": "When an export takes a while, it is natural to click the button again. Each extra click could add the same heavy job to the queue.",
+      "decision": "Before adding a job, I check inside a database transaction whether the user already has the same kind of export running. I also refuse new exports when ten jobs are already waiting.",
+      "tradeOff": "At busy times, some users are told to try again later.",
+      "result": "Repeated clicks do not create repeated work, and the queue cannot grow without limit."
+    }
+  ],
+  "images": [],
+  "links": {}
+}

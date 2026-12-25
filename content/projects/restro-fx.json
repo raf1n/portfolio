@@ -1,0 +1,58 @@
+{
+  "slug": "restro-fx",
+  "name": "Restro FX",
+  "tagline": "The back end of a trading platform: accounts, wallets, deposits, transfers, bonuses and affiliates.",
+  "type": "client",
+  "period": {
+    "start": "2024-10",
+    "end": "2025-07"
+  },
+  "featured": true,
+  "order": 5,
+  "role": "Back-end developer",
+  "overview": [
+    "Restro FX is a trading platform where customers hold wallets, add money and move it into trading accounts. The back end also handles bonuses and affiliates.",
+    "I worked on users, sign-in, deposits, bonuses and transfers as part of a team."
+  ],
+  "stack": [
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Redis",
+    "Socket.IO"
+  ],
+  "commits": {
+    "own": 186,
+    "total": 272
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 190"
+    },
+    {
+      "label": "Data models",
+      "value": "about 43"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Moving money between wallet and trading account",
+      "problem": "A transfer touches our wallet and an outside trading platform. If the platform refuses, the customer's wallet must not lose the money.",
+      "decision": "I put the transfer, its record and the balance change in one database transaction. If the trading platform refuses, all three are undone together.",
+      "tradeOff": "Our database cannot undo something the outside platform has already done. This covers a refusal, but it is not a perfect guarantee across both systems.",
+      "result": "A refused transfer leaves the wallet as it was, with no half-finished record."
+    },
+    {
+      "title": "Adding a deposit only after the payment is confirmed",
+      "problem": "Customers deposit in cryptocurrency through an outside payment provider. A payment can arrive late, fall short, or be more than the customer asked for.",
+      "decision": "I save each deposit as pending and add the money only when the provider confirms it. A short payment stays pending. If the customer pays more than they asked for, they are credited with what they paid. The deposit, its record and the wallet balance change together, and a deposit already marked as complete is skipped.",
+      "tradeOff": "Customers wait for the provider's confirmation before they can use the money.",
+      "result": "Starting a payment never changes a balance by itself, and each deposit shows whether it is pending, incomplete or complete."
+    }
+  ],
+  "credits": "Built with a team. The trading account module is mainly a colleague's work.",
+  "images": [],
+  "links": {}
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "easeshopping",
+  "name": "EaseShopping",
+  "tagline": "An online shop with several sellers, plus a panel for admins and sellers.",
+  "type": "team",
+  "period": {
+    "start": "2023-01"
+  },
+  "featured": true,
+  "order": 8,
+  "role": "Full-stack developer in the original team, later upgrading the back end alone",
+  "overview": [
+    "EaseShopping is an online shop where several sellers offer their products. It has a storefront for customers and a panel for admins and sellers.",
+    "It began as a team project in January 2023. I later returned to the back end alone, to fix the parts I no longer trusted."
+  ],
+  "stack": [
+    "NestJS",
+    "PostgreSQL",
+    "TypeORM",
+    "Next.js",
+    "SSLCommerz"
+  ],
+  "commits": {
+    "own": 393,
+    "total": 1238
+  },
+  "scale": [
+    {
+      "label": "API endpoints",
+      "value": "about 190"
+    },
+    {
+      "label": "Data models",
+      "value": "about 32"
+    }
+  ],
+  "countedOn": "2026-12-26",
+  "stories": [
+    {
+      "title": "Rebuilding trust in checkout",
+      "problem": "Our first version accepted prices and payment success from the browser. Anyone who can change what their browser sends could change what they pay.",
+      "decision": "I moved the price calculation to the server. Stock is locked in a database transaction while an order is placed, and each payment is confirmed with SSLCommerz, the payment company.",
+      "tradeOff": "A payment can arrive after its order has closed. I mark those for refund review, so a person has to look at them.",
+      "result": "The browser no longer decides the price or whether an order is paid."
+    },
+    {
+      "title": "Moving from MongoDB to PostgreSQL",
+      "problem": "Orders, products and sellers depend on each other, but the database did not enforce those links. The application code had to keep them correct.",
+      "decision": "I moved the back end to PostgreSQL. Redesigning the data was the hardest part. I had to turn loosely linked documents into tables with proper links and unique rules.",
+      "tradeOff": "Changing the shape of the data now takes a planned migration, which is slower than adding a field to a document.",
+      "result": "The database itself now enforces links and unique rules, and each change to its structure is recorded as a migration. The original version is kept under its own tag."
+    }
+  ],
+  "credits": "Original team: Mubtasimur Rahman, Mohammad Iqbal Hasan, Toukir Ahammed, Rahat Kabir, Sayem Mahmud and p32929. I later upgraded the back end alone.",
+  "images": [],
+  "links": {}
+}
