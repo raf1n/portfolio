@@ -19,6 +19,7 @@ export type Project = {
   commits?: { own: number; total: number };
   scale?: { label: string; value: string }[];
   countedOn?: string;
+  workedOn: { area: string; detail: string }[];
   stories: {
     title: string;
     problem: string;
@@ -47,6 +48,7 @@ export const projectSchema: z.ZodType<Project> = z
     commits: z.object({ own: count, total: count }).strict().optional(),
     scale: z.array(z.object({ label: text, value: text }).strict()).optional(),
     countedOn: z.string().date().optional(),
+    workedOn: z.array(z.object({ area: text, detail: text }).strict()),
     stories: z.array(
       z
         .object({
@@ -82,6 +84,9 @@ export const projectSchema: z.ZodType<Project> = z
     }
     if (project.featured && project.stories.length < 2) {
       fail(["stories"], "a featured project needs at least two stories");
+    }
+    if (project.featured && project.workedOn.length === 0) {
+      fail(["workedOn"], "a featured project needs a list of work");
     }
     project.images.forEach((image, index) => {
       if (!image.src.startsWith(`/projects/${project.slug}/`)) {

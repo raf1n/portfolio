@@ -37,6 +37,48 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Branch monthly reports",
+      "detail": "The API and most of the web forms, including bulk upload from files."
+    },
+    {
+      "area": "Operation plans",
+      "detail": "The API and the web forms."
+    },
+    {
+      "area": "Volunteers and members",
+      "detail": "Most of the API for volunteers and members, and the API for institutional volunteers."
+    },
+    {
+      "area": "Stock and purchasing",
+      "detail": "Stock requisitions and purchase requisitions, about half of the stock management API, and the web forms for receiving and allocating stock."
+    },
+    {
+      "area": "Fleet, projects and ICT equipment",
+      "detail": "Most of the API for all three, and most of the project forms."
+    },
+    {
+      "area": "Service requests and feedback",
+      "detail": "The API for both, and about half of the feedback forms."
+    },
+    {
+      "area": "Health centres and training",
+      "detail": "The API for MCH centre reports and for tracking community engagement training."
+    },
+    {
+      "area": "Documents",
+      "detail": "The API for shared documents and for planning, monitoring, evaluation and reporting."
+    },
+    {
+      "area": "Public data",
+      "detail": "The API behind the public pages."
+    },
+    {
+      "area": "Shared parts",
+      "detail": "Exports, search across the system, notifications, activity history, and user and role management."
+    }
+  ],
   "stories": [
     {
       "title": "Large exports without running out of memory",

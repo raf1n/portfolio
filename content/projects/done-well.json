@@ -35,6 +35,32 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Jobber connection",
+      "detail": "Sending changes to Jobber and receiving its updates."
+    },
+    {
+      "area": "Client requests",
+      "detail": "Creating service requests and following their progress."
+    },
+    {
+      "area": "Quotes, jobs and invoices",
+      "detail": "Showing each one in the portal with a clear status."
+    },
+    {
+      "area": "Appointments and properties",
+      "detail": "Visits, and the homes they belong to."
+    },
+    {
+      "area": "Products and services",
+      "detail": "The list of what the company offers."
+    },
+    {
+      "area": "Accounts and files",
+      "detail": "Sign-in, users, file storage and emails."
+    }
+  ],
   "stories": [
     {
       "title": "Not losing work when Jobber is down",

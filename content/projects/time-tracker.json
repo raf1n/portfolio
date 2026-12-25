@@ -36,6 +36,32 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Desktop agent",
+      "detail": "An Electron app with a timer, activity tracking and offline storage."
+    },
+    {
+      "area": "Time entries and timesheets",
+      "detail": "Recording time, and timesheets for each person and team."
+    },
+    {
+      "area": "Projects and tasks",
+      "detail": "Organising work so that time can be recorded against it."
+    },
+    {
+      "area": "Reports",
+      "detail": "Summaries with filters, and a daily report for each member."
+    },
+    {
+      "area": "Workspaces",
+      "detail": "Members, invitations and connected devices."
+    },
+    {
+      "area": "Web app",
+      "detail": "The full React app for all of the above."
+    }
+  ],
   "stories": [
     {
       "title": "Tracking time without a connection",

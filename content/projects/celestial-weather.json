@@ -37,6 +37,40 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Weather data",
+      "detail": "The API for forecasts, live weather, weather maps, stations and cyclones, and the forecast screens for staff."
+    },
+    {
+      "area": "Alerts and messages",
+      "detail": "Push notifications, SMS and email, and about half of the bulk message screens."
+    },
+    {
+      "area": "Subscriptions and payments",
+      "detail": "The API for packages, prices, subscriptions, invoices and payments."
+    },
+    {
+      "area": "Access for other systems",
+      "detail": "The API service that customers can connect to."
+    },
+    {
+      "area": "Content",
+      "detail": "The API for blogs, videos, products, partners, equipment and static pages, and about half of the screens that manage them."
+    },
+    {
+      "area": "Users and roles",
+      "detail": "The API and most of the management screens."
+    },
+    {
+      "area": "Customer pages",
+      "detail": "Most of the climate page and about half of the local weather and settings pages."
+    },
+    {
+      "area": "Exports and analytics",
+      "detail": "The API for both."
+    }
+  ],
   "stories": [
     {
       "title": "Alerts for people inside a drawn area",

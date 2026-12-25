@@ -9,10 +9,10 @@
   },
   "featured": true,
   "order": 5,
-  "role": "Back-end developer",
+  "role": "Back-end developer, with some work on the customer and admin web apps",
   "overview": [
     "Restro FX is a trading platform where customers hold wallets, add money and move it into trading accounts. The back end also handles bonuses and affiliates.",
-    "I worked on users, sign-in, deposits, bonuses and transfers as part of a team."
+    "I worked in a team, mainly on users, sign-in, deposits, transfers and bonuses."
   ],
   "stack": [
     "Node.js",
@@ -22,8 +22,8 @@
     "Socket.IO"
   ],
   "commits": {
-    "own": 186,
-    "total": 272
+    "own": 235,
+    "total": 438
   },
   "scale": [
     {
@@ -36,6 +36,32 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Users and sign-in",
+      "detail": "Most of the API for accounts, sign-in, user groups and roles."
+    },
+    {
+      "area": "Deposits",
+      "detail": "Most of the API, and part of the deposit pages for customers."
+    },
+    {
+      "area": "Transfers and wallets",
+      "detail": "Most of the API for moving money between wallets and trading accounts, and for transaction records."
+    },
+    {
+      "area": "Bonuses and credits",
+      "detail": "Almost all of the API for bonuses and account credits."
+    },
+    {
+      "area": "Customer documents",
+      "detail": "More than half of the API for identity checks and document uploads."
+    },
+    {
+      "area": "Web apps",
+      "detail": "The customer invoice page, and smaller parts of the settings and sign-in pages."
+    }
+  ],
   "stories": [
     {
       "title": "Moving money between wallet and trading account",
@@ -52,7 +78,7 @@
       "result": "Starting a payment never changes a balance by itself, and each deposit shows whether it is pending, incomplete or complete."
     }
   ],
-  "credits": "Built with a team. The trading account module is mainly a colleague's work.",
+  "credits": "Built with a team. Colleagues mainly wrote the trading accounts, the affiliate program and the trading journal.",
   "images": [],
   "links": {}
 }

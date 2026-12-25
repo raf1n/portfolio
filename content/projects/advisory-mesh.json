@@ -39,6 +39,40 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Advisory data",
+      "detail": "Collecting public advisories from sources such as OSV, the CVE List and CISA KEV."
+    },
+    {
+      "area": "What a team runs",
+      "detail": "Importing it from a server, a CI step or a file."
+    },
+    {
+      "area": "Matching",
+      "detail": "Comparing what a team runs with the advisories, several times a day."
+    },
+    {
+      "area": "Findings",
+      "detail": "A short list of upgrades, most urgent first, with blind spots shown clearly."
+    },
+    {
+      "area": "Messages",
+      "detail": "Slack, Discord and email messages when something new matters."
+    },
+    {
+      "area": "Teams",
+      "detail": "Organizations, members, invitations, API tokens and an activity history."
+    },
+    {
+      "area": "Web app",
+      "detail": "The full Next.js app, including search."
+    },
+    {
+      "area": "Installation",
+      "detail": "One script that sets up the whole system with Docker."
+    }
+  ],
   "stories": [
     {
       "title": "Comparing versions correctly across ecosystems",

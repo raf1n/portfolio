@@ -34,6 +34,32 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "ID checks",
+      "detail": "The API for checking details and for customers who connect their own systems."
+    },
+    {
+      "area": "Credits and payments",
+      "detail": "Packages, subscriptions, invoices and payments in the API, and most of the invoice screens."
+    },
+    {
+      "area": "Customers and staff",
+      "detail": "Registration, user accounts and roles in the API, and most of the staff screens."
+    },
+    {
+      "area": "Messages",
+      "detail": "SMS, email and push notifications."
+    },
+    {
+      "area": "Dashboard and exports",
+      "detail": "The API for both, and the dashboard page."
+    },
+    {
+      "area": "Web app base",
+      "detail": "The layout, shared components and sign-in pages."
+    }
+  ],
   "stories": [
     {
       "title": "Fair credits when an outside service fails",

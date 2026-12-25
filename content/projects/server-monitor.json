@@ -36,6 +36,36 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Agent",
+      "detail": "A small program for each server that reads CPU, memory, disk, network, Docker and PM2, with an installer that does not need root."
+    },
+    {
+      "area": "Data pipeline",
+      "detail": "Receiving readings, queueing them and storing them in TimescaleDB."
+    },
+    {
+      "area": "Alerts",
+      "detail": "Incidents, notifications and where each one is sent."
+    },
+    {
+      "area": "Website checks",
+      "detail": "Regular checks that a site is up."
+    },
+    {
+      "area": "Uptime",
+      "detail": "Noticing when a server goes offline, and recording its availability."
+    },
+    {
+      "area": "Live dashboard",
+      "detail": "A React app that updates in real time."
+    },
+    {
+      "area": "Access and setup",
+      "detail": "Users, roles, API keys, and a script that installs the whole system on a server."
+    }
+  ],
   "stories": [
     {
       "title": "Alerts that do not flap",

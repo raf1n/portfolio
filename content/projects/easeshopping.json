@@ -8,10 +8,10 @@
   },
   "featured": true,
   "order": 8,
-  "role": "Full-stack developer in the original team, later upgrading the back end alone",
+  "role": "Full-stack developer in the original team, later rebuilding the shop alone",
   "overview": [
     "EaseShopping is an online shop where several sellers offer their products. It has a storefront for customers and a panel for admins and sellers.",
-    "It began as a team project in January 2023. I later returned to the back end alone, to fix the parts I no longer trusted."
+    "It began as a team project in January 2023. I later returned to it alone. I upgraded the back end and rebuilt the storefront and the panel."
   ],
   "stack": [
     "NestJS",
@@ -35,6 +35,40 @@
     }
   ],
   "countedOn": "2026-12-26",
+  "workedOn": [
+    {
+      "area": "Products",
+      "detail": "Products, categories, brands, stock and importing products."
+    },
+    {
+      "area": "Orders and payments",
+      "detail": "Cart, checkout, coupons, wishlist, orders and SSLCommerz payments."
+    },
+    {
+      "area": "Accounts",
+      "detail": "Sign-in, email confirmation, password reset and addresses. This replaced Firebase."
+    },
+    {
+      "area": "Sellers",
+      "detail": "Applications, shops, balances and withdrawals."
+    },
+    {
+      "area": "Content",
+      "detail": "Blog, flash sales, sliders, adverts, newsletter and search engine details."
+    },
+    {
+      "area": "Storefront",
+      "detail": "Rebuilt with a new design, including search suggestions."
+    },
+    {
+      "area": "Admin and seller panel",
+      "detail": "Rebuilt with a design that matches the storefront."
+    },
+    {
+      "area": "Testing and hosting",
+      "detail": "Tests of full customer journeys, automatic checks on each change, and hosting on Vercel."
+    }
+  ],
   "stories": [
     {
       "title": "Rebuilding trust in checkout",
@@ -51,7 +85,7 @@
       "result": "The database itself now enforces links and unique rules, and each change to its structure is recorded as a migration. The original version is kept under its own tag."
     }
   ],
-  "credits": "Original team: Mubtasimur Rahman, Mohammad Iqbal Hasan, Toukir Ahammed, Rahat Kabir, Sayem Mahmud and p32929. I later upgraded the back end alone.",
+  "credits": "Original team: Mubtasimur Rahman, Mohammad Iqbal Hasan, Toukir Ahammed, Rahat Kabir, Sayem Mahmud and p32929. I later upgraded the back end and rebuilt the storefront and the panel alone.",
   "images": [],
   "links": {}
 }

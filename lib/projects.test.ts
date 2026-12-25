@@ -30,6 +30,7 @@ function validProject(overrides: Record<string, unknown> = {}) {
     role: "Developer",
     overview: ["One paragraph."],
     stack: ["TypeScript"],
+    workedOn: [{ area: "API", detail: "Everything." }],
     stories: [story, story],
     images: [],
     links: {},
@@ -80,6 +81,17 @@ describe("parseProject", () => {
     expect(() =>
       parseProject("sample-app.json", validProject({ stories: [story] })),
     ).toThrow(/stories/);
+  });
+
+  it("keeps the list of work", () => {
+    const project = parseProject("sample-app.json", validProject());
+    expect(project.workedOn).toEqual([{ area: "API", detail: "Everything." }]);
+  });
+
+  it("rejects a featured project with no list of work", () => {
+    expect(() =>
+      parseProject("sample-app.json", validProject({ workedOn: [] })),
+    ).toThrow(/needs a list of work/);
   });
 
   it("rejects an image outside the project's own folder", () => {
