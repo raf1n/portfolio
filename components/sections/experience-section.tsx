@@ -35,7 +35,7 @@ const experiences = [
     period: "December 2022 to May 2023",
     location: "Chittagong, Bangladesh (on site)",
     highlights: [
-      "Built an online shop that processed thousands of transactions",
+      "Built an online shop for production use",
       "Designed sign-in and role-based access with JWT and Firebase",
       "Worked with Next.js, NestJS and MongoDB pipelines",
     ],
