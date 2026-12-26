@@ -8,9 +8,8 @@ export function AboutSection() {
         <div className="max-w-xl space-y-4 text-lg leading-relaxed text-muted-foreground">
           <p>
             Most of my work is behind the screen. I have worked on the
-            management system of the Bangladesh Red Crescent Society, a weather
-            platform and a service for checking national ID details. I also
-            build the web apps on top of them.
+            management system of the Bangladesh Red Crescent Society and on a
+            weather platform. I also build the web apps on top of them.
           </p>
           <p>
             I like problems where the hard part is deciding what should happen

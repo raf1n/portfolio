@@ -37,7 +37,7 @@ export function loadProjects(dir: string): Project[] {
 }
 
 export function getProjects(): Project[] {
-  return loadProjects(projectsDir);
+  return loadProjects(projectsDir).filter((project) => !project.draft);
 }
 
 export function getProject(slug: string): Project | undefined {

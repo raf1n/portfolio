@@ -143,13 +143,12 @@ describe("loadProjects", () => {
 });
 
 describe("project content", () => {
-  it("has exactly nine featured projects, and every file parses", () => {
+  it("has exactly eight featured projects, and every file parses", () => {
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual([
       "bdrcs-mis",
       "server-monitor",
       "easeshopping",
       "celestial-weather",
-      "bd-nid",
       "done-well",
       "restro-fx",
       "advisory-mesh",
@@ -161,6 +160,14 @@ describe("project content", () => {
     const systech = getProjects().filter((p) => /systech/i.test(p.organisation ?? ""));
     expect(systech.length).toBeGreaterThan(0);
     expect(systech.flatMap((p) => p.images)).toEqual([]);
+  });
+
+  it("hides a draft from the list, its own page and the next link", () => {
+    const drafts = loadProjects("content/projects").filter((p) => p.draft);
+    expect(drafts.map((p) => p.slug)).toEqual(["bd-nid"]);
+    expect(getProjects().some((p) => p.draft)).toBe(false);
+    expect(getProject("bd-nid")).toBeUndefined();
+    expect(getNextProject("celestial-weather")?.slug).toBe("done-well");
   });
 
   it("gives the next project, and returns to the first after the last", () => {

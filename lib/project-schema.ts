@@ -11,6 +11,8 @@ export type Project = {
   type: "personal" | "team" | "client" | "employer";
   organisation?: string;
   period: { start: string; end?: string };
+  /** A draft is checked by the build but not shown on the site. */
+  draft?: boolean;
   featured: boolean;
   order: number;
   role: string;
@@ -40,6 +42,7 @@ export const projectSchema: z.ZodType<Project> = z
     type: z.enum(["personal", "team", "client", "employer"]),
     organisation: text.optional(),
     period: z.object({ start: month, end: month.optional() }).strict(),
+    draft: z.boolean().optional(),
     featured: z.boolean(),
     order: z.number(),
     role: text,

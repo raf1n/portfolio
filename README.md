@@ -24,7 +24,7 @@ A modern, responsive portfolio website built with **Next.js**, **React**, and **
 
 ## Work
 
-`/work` lists every project, and `/work/<slug>` shows its case study. Each project is one JSON file in `content/projects`. The build fails, naming the file, if a project file is not valid.
+`/work` lists every project, and `/work/<slug>` shows its case study. Each project is one JSON file in `content/projects`. The build fails, naming the file, if a project file is not valid. Set `"draft": true` in a file to hide that project from the site.
 
 ## Getting Started
 
