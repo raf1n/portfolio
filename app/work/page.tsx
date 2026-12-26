@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AnimatedBackground } from "@/components/animated-background";
 import { Navigation } from "@/components/navigation";
 import FooterSection from "@/components/sections/footer-section";
 import { WorkExplorer } from "@/components/work/work-explorer";
@@ -14,14 +13,13 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen flex flex-col text-foreground relative">
-      <AnimatedBackground />
+    <div className="flex min-h-screen flex-col">
       <Navigation />
-      <main className="container mx-auto px-6 pt-36 pb-24 flex-1">
-        <h1 className="text-4xl lg:text-5xl font-bold mb-4">Work</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mb-12">
-          Systems I have built or helped build. Each case study explains a few
-          decisions I made and what they cost.
+      <main className="page flex-1 pb-20 pt-32">
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Work</h1>
+        <p className="mb-10 mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Systems I have built or helped build. Every decision has a price, so
+          each project also says what it cost.
         </p>
         <WorkExplorer projects={getProjects().map(toCardData)} />
       </main>

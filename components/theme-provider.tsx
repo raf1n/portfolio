@@ -4,69 +4,35 @@ import * as React from "react";
 
 type Theme = "dark" | "light";
 
-type ThemeProviderProps = {
-  children: React.ReactNode;
-  defaultTheme?: Theme;
-  storageKey?: string;
-};
+const storageKey = "portfolio-theme";
 
-type ThemeProviderState = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-};
-
-const initialState: ThemeProviderState = {
+const ThemeContext = React.createContext<{ theme: Theme; setTheme: (theme: Theme) => void }>({
   theme: "dark",
-  setTheme: () => null,
-};
+  setTheme: () => {},
+});
 
-const ThemeProviderContext =
-  React.createContext<ThemeProviderState>(initialState);
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = React.useState<Theme>("dark");
 
-export function ThemeProvider({
-  children,
-  defaultTheme = "dark",
-  storageKey = "portfolio-theme",
-  ...props
-}: ThemeProviderProps) {
-  const [theme, setTheme] = React.useState<Theme>(defaultTheme);
-
+  // The script in the layout has already put the saved theme on <html>.
   React.useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
-    root.classList.add(theme);
-  }, [theme]);
+    if (document.documentElement.classList.contains("light")) setThemeState("light");
+  }, []);
 
-  React.useEffect(() => {
-    const stored = localStorage.getItem(storageKey) as Theme;
-    if (stored) {
-      setTheme(stored);
+  const setTheme = React.useCallback((next: Theme) => {
+    document.documentElement.classList.remove("light", "dark");
+    document.documentElement.classList.add(next);
+    try {
+      localStorage.setItem(storageKey, next);
+    } catch {
+      // Storage can be blocked. The theme still changes for this visit.
     }
-  }, [storageKey]);
+    setThemeState(next);
+  }, []);
 
-  const value = React.useMemo<ThemeProviderState>(
-    () => ({
-      theme,
-      setTheme: (newTheme: Theme) => {
-        localStorage.setItem(storageKey, newTheme);
-        setTheme(newTheme);
-      },
-    }),
-    [theme, storageKey],
-  );
+  const value = React.useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
 
-  return (
-    <ThemeProviderContext.Provider {...props} value={value}>
-      {children}
-    </ThemeProviderContext.Provider>
-  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
-export const useTheme = () => {
-  const context = React.useContext(ThemeProviderContext);
-
-  if (context === undefined)
-    throw new Error("useTheme must be used within a ThemeProvider");
-
-  return context;
-};
+export const useTheme = () => React.useContext(ThemeContext);

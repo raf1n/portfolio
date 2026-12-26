@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { filterProjects, type ProjectCardData } from "@/lib/filter-projects";
+import { filterProjects, toCardData, type ProjectCardData } from "@/lib/filter-projects";
+import type { Project } from "@/lib/project-schema";
 
 const project = (overrides: Partial<ProjectCardData>): ProjectCardData => ({
   slug: "sample",
@@ -42,5 +43,31 @@ describe("filterProjects", () => {
 
   it("returns an empty list when nothing matches", () => {
     expect(filterProjects(all, { query: "zzz" })).toEqual([]);
+  });
+});
+
+describe("toCardData", () => {
+  const full: Project = {
+    ...shop,
+    order: 1,
+    role: "Developer",
+    overview: ["Text."],
+    workedOn: [],
+    stories: [
+      { title: "T", problem: "P", decision: "D", tradeOff: "It is slower.", result: "R" },
+    ],
+    images: [],
+    links: {},
+  };
+
+  it("takes the cost from the first story and leaves the rest out", () => {
+    const card = toCardData(full);
+    expect(card.cost).toBe("It is slower.");
+    expect(card).not.toHaveProperty("stories");
+    expect(card).not.toHaveProperty("role");
+  });
+
+  it("has no cost for a project without stories", () => {
+    expect(toCardData({ ...full, stories: [] }).cost).toBeUndefined();
   });
 });

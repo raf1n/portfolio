@@ -1,24 +1,30 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteUrl } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-space",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
 });
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-code",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Rahim Uddin Rafin - Software Engineer",
   description:
-    "Versatile Software Engineer skilled in frontend and backend development, scalable system design, and performance optimization.",
+    "Full-stack software engineer in Bangladesh. APIs, queues and databases, and the web apps on top of them.",
 };
+
+// Runs before the first paint, so a saved light theme does not flash dark.
+const themeScript = `try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.replace("dark","light")}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -26,8 +32,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -35,7 +42,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Rahim Uddin Rafin",
-              url: "https://rahimrafin.com",
+              url: siteUrl,
               jobTitle: "Software Engineer",
               sameAs: [
                 "https://github.com/raf1n",
@@ -46,11 +53,9 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${plexSans.variable} ${plexMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

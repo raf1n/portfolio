@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { ProjectCard, ProjectRow } from "@/components/work/project-card";
+import { ProjectCard } from "@/components/work/project-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { filterProjects, type ProjectCardData } from "@/lib/filter-projects";
@@ -39,10 +39,11 @@ export function WorkExplorer({ projects }: { projects: ProjectCardData[] }) {
 
   return (
     <>
-      <div role="search" className="grid gap-4 sm:grid-cols-[2fr_1fr_1fr] mb-4">
+      <div role="search" className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr] mb-4">
         <div className="relative">
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-subtle pointer-events-none"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
           <Input
@@ -82,16 +83,16 @@ export function WorkExplorer({ projects }: { projects: ProjectCardData[] }) {
         </select>
       </div>
 
-      <p aria-live="polite" className="text-sm text-muted-foreground mb-8">
+      <p aria-live="polite" className="text-sm text-subtle">
         {matches.length === 0
           ? "No projects match"
           : `${matches.length} ${matches.length === 1 ? "project" : "projects"}`}
       </p>
 
       {matches.length === 0 && (
-        <div className="rounded-xl border border-border/50 bg-card/30 p-10 text-center">
-          <p className="text-muted-foreground mb-6">
-            Try another word, or start again with every project.
+        <div className="border-t py-12">
+          <p className="mb-6 text-muted-foreground">
+            Try another word, or go back to the full list.
           </p>
           <Button variant="outline" onClick={clear}>
             Clear filters
@@ -99,35 +100,24 @@ export function WorkExplorer({ projects }: { projects: ProjectCardData[] }) {
         </div>
       )}
 
-      {featured.length > 0 && (
-        <section aria-labelledby="case-studies">
-          <h2 id="case-studies" className="text-2xl font-bold mb-6">
-            Case studies
-          </h2>
-          <ul className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-            {featured.map((project) => (
-              <li key={project.slug}>
-                <ProjectCard project={project} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {others.length > 0 && (
-        <section aria-labelledby="more-projects" className="mt-16">
-          <h2 id="more-projects" className="text-2xl font-bold mb-6">
-            More projects
-          </h2>
-          <ul className="grid md:grid-cols-2 gap-4">
-            {others.map((project) => (
-              <li key={project.slug}>
-                <ProjectRow project={project} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <ProjectList title="Case studies" projects={featured} />
+      <ProjectList title="More projects" projects={others} />
     </>
+  );
+}
+
+function ProjectList({ title, projects }: { title: string; projects: ProjectCardData[] }) {
+  if (projects.length === 0) return null;
+  return (
+    <section aria-label={title} className="mt-8">
+      <h2 className="text-sm font-medium text-subtle">{title}</h2>
+      <ul className="mt-4 divide-y border-t">
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -8,7 +8,7 @@
     "end": "2026-10"
   },
   "featured": true,
-  "order": 4,
+  "order": 6,
   "role": "Sole developer of the API",
   "overview": [
     "Done Well is a home services company that runs its work in Jobber, a tool for managing field jobs. This API powers a portal where its clients can follow their requests, quotes, jobs and invoices.",

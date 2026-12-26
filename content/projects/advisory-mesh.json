@@ -7,7 +7,7 @@
     "start": "2026-11"
   },
   "featured": true,
-  "order": 7,
+  "order": 8,
   "role": "Sole developer",
   "overview": [
     "New software vulnerabilities are published all the time, and most of them do not affect any one team. AdvisoryMesh compares published advisories with what a team runs, then suggests what to upgrade first.",

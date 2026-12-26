@@ -7,7 +7,7 @@
     "start": "2023-01"
   },
   "featured": true,
-  "order": 8,
+  "order": 3,
   "role": "Full-stack developer in the original team, later rebuilding the shop alone",
   "overview": [
     "EaseShopping is an online shop where several sellers offer their products. It has a storefront for customers and a panel for admins and sellers.",

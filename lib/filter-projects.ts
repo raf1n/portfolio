@@ -3,11 +3,21 @@ import type { Project } from "./project-schema";
 export type ProjectCardData = Pick<
   Project,
   "slug" | "name" | "tagline" | "type" | "organisation" | "period" | "stack" | "featured"
->;
+> & { cost?: string };
 
 export function toCardData(project: Project): ProjectCardData {
   const { slug, name, tagline, type, organisation, period, stack, featured } = project;
-  return { slug, name, tagline, type, organisation, period, stack, featured };
+  return {
+    slug,
+    name,
+    tagline,
+    type,
+    organisation,
+    period,
+    stack,
+    featured,
+    cost: project.stories[0]?.tradeOff,
+  };
 }
 
 export function filterProjects(

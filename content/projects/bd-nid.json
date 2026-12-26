@@ -8,7 +8,7 @@
     "start": "2026-09"
   },
   "featured": true,
-  "order": 3,
+  "order": 5,
   "role": "Software engineer, main developer of the API, with work on the web app",
   "overview": [
     "BD NID lets customers check national ID details. They buy credits and spend them on checks.",

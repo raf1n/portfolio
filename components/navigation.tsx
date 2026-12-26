@@ -1,75 +1,88 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 
+const navItems = [
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Work", href: "/work" },
+  { label: "Contact", href: "/#contact" },
+];
+
 export function Navigation() {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 50);
-  });
-
-  const navItems = [
-    "About",
-    "Experience",
-    "Skills",
-    "Projects",
-    "Contact",
-  ] as const;
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
-        scrolled
-          ? "bg-background/80 border-primary/20"
-          : "bg-transparent border-transparent"
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-    >
-      <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-        <motion.a
-          href="#hero"
-          className="text-2xl font-display font-bold relative group cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-          aria-label="Back to home"
-        >
-          <span className="text-foreground group-hover:text-primary transition-colors duration-300">
-            &lt;Rafin /&gt;
-          </span>
-          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-        </motion.a>
+    <header className="fixed inset-x-0 top-0 z-50 border-b bg-background">
+      <nav aria-label="Main" className="page flex h-16 items-center justify-between">
+        <Link href="/#hero" className="focus-ring font-medium">
+          Rahim Uddin Rafin
+        </Link>
 
-        <div className="hidden md:flex items-center space-x-8">
-          {navItems.map((item, index) => (
-            <motion.a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-sm font-mono text-muted-foreground hover:text-primary transition-colors duration-300 relative group"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.95 }}
+        <div className="flex items-center gap-2">
+          <ul className="mr-4 hidden items-center gap-6 md:flex">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="focus-ring text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ThemeToggle />
+          <Button
+            ref={menuButton}
+            variant="ghost"
+            size="icon"
+            className="-mr-3 text-muted-foreground md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? (
+              <X strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Menu strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </Button>
+        </div>
+      </nav>
+
+      <ul id="mobile-menu" hidden={!open} className="page border-t py-2 md:hidden">
+        {navItems.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="focus-ring block py-3 text-foreground"
             >
-              <span className="text-primary opacity-0 group-hover:opacity-100 mr-1 transition-opacity duration-300">
-                0{index + 1}.
-              </span>
-              {item}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover:w-full transition-all duration-300" />
-            </motion.a>
-          ))}
-
-          <div className="h-6 w-[1px] bg-border mx-4" />
-          <ThemeToggle />
-        </div>
-
-        {/* Mobile Menu Button - Simplified for now */}
-        <div className="md:hidden">
-          <ThemeToggle />
-        </div>
-      </div>
-    </motion.nav>
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </header>
   );
 }

@@ -47,3 +47,10 @@ export function getProject(slug: string): Project | undefined {
 export function getFeaturedProjects(): Project[] {
   return getProjects().filter((project) => project.featured);
 }
+
+export function getNextProject(slug: string): Project | undefined {
+  const projects = getProjects();
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1 || projects.length < 2) return undefined;
+  return projects[(index + 1) % projects.length];
+}

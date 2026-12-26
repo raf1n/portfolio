@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   getFeaturedProjects,
+  getNextProject,
   getProject,
   getProjects,
   loadProjects,
@@ -136,13 +137,13 @@ describe("project content", () => {
   it("has exactly nine featured projects, and every file parses", () => {
     expect(getFeaturedProjects().map((p) => p.slug)).toEqual([
       "bdrcs-mis",
+      "server-monitor",
+      "easeshopping",
       "celestial-weather",
       "bd-nid",
       "done-well",
       "restro-fx",
-      "server-monitor",
       "advisory-mesh",
-      "easeshopping",
       "time-tracker",
     ]);
   });
@@ -151,6 +152,12 @@ describe("project content", () => {
     const systech = getProjects().filter((p) => /systech/i.test(p.organisation ?? ""));
     expect(systech.length).toBeGreaterThan(0);
     expect(systech.flatMap((p) => p.images)).toEqual([]);
+  });
+
+  it("gives the next project, and returns to the first after the last", () => {
+    expect(getNextProject("bdrcs-mis")?.slug).toBe("server-monitor");
+    expect(getNextProject(getProjects().at(-1)!.slug)?.slug).toBe("bdrcs-mis");
+    expect(getNextProject("does-not-exist")).toBeUndefined();
   });
 
   it("finds a project by slug and returns undefined for an unknown one", () => {

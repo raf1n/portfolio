@@ -7,7 +7,7 @@
     "start": "2026-06"
   },
   "featured": true,
-  "order": 6,
+  "order": 2,
   "role": "Sole developer",
   "overview": [
     "Server Monitor watches several servers from one place. It tracks CPU, memory, disk, network, Docker containers and PM2 processes.",

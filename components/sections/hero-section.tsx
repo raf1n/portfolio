@@ -1,166 +1,31 @@
-"use client";
-
-import { motion } from "framer-motion";
-import {
-  ArrowDown,
-  Github,
-  Linkedin,
-  Mail,
-  Code,
-  Terminal,
-  Cpu,
-} from "lucide-react";
+import Link from "next/link";
+import { AlertChart } from "@/components/alert-chart";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-
-const HERO_TITLE = "Full-Stack Software Engineer";
-
-const SOCIAL_LINKS = [
-  { icon: Github, href: "https://github.com/raf1n", label: "GitHub Profile" },
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/in/rahimuddinrafin00",
-    label: "LinkedIn Profile",
-  },
-] as const;
 
 export function HeroSection() {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setText(HERO_TITLE.slice(0, i));
-      i++;
-      if (i > HERO_TITLE.length) clearInterval(interval);
-    }, 50);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section
-      id="hero"
-      className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden"
-    >
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-8">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary font-mono text-sm mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                </span>
-                System Online
-              </div>
-
-              <h1 className="text-4xl lg:text-6xl font-display font-bold leading-tight mb-4">
-                RAHIM UDDIN
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary relative animate-gradient-x bg-[length:200%_auto]">
-                  RAFIN
-                  <span className="absolute -inset-1 blur-xl bg-primary/20 -z-10"></span>
-                </span>
-              </h1>
-
-              <div className="h-8 font-mono text-xl text-muted-foreground flex items-center gap-2">
-                <span className="text-primary">{">"}</span>
-                {text}
-                <span className="animate-pulse w-2 h-5 bg-primary block"></span>
-              </div>
-            </motion.div>
-
-            <div className="flex flex-wrap gap-4">
-              <Button
-                size="lg"
-                className="bg-primary text-background hover:bg-primary/90 hover:scale-105 transition-all duration-300 font-mono"
-                asChild
-              >
-                <a href="#projects" aria-label="View my projects">
-                  <Terminal className="w-4 h-4 mr-2" />
-                  View_Projects.exe
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-primary/50 text-primary hover:bg-primary/10 hover:text-primary/70 font-mono"
-                asChild
-              >
-                <a href="#contact" aria-label="Contact me">
-                  <Mail className="w-4 h-4 mr-2" />
-                  Contact_Me
-                </a>
-              </Button>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex gap-6 pt-4"
-            >
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors transform hover:scale-110"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-6 h-6" />
-                </a>
-              ))}
-            </motion.div>
+    <section id="hero" className="page flex min-h-[92svh] items-center pb-16 pt-28">
+      <div className="grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h1 className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            I build back ends that stay correct when things fail
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            I&apos;m Rahim Uddin Rafin, a full-stack software engineer in
+            Bangladesh. I work on APIs, queues and databases, and on the web
+            apps that use them.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button size="lg" asChild>
+              <Link href="/work">See my work</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/#contact">Contact me</Link>
+            </Button>
           </div>
-
-          {/* Right Visual - Tech Stack Holo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative w-full aspect-square max-w-md mx-auto">
-              {/* Rotating Rings */}
-              <div className="absolute inset-0 border-2 border-primary/20 rounded-full animate-spin-slow" />
-              <div className="absolute inset-4 border border-accent/20 rounded-full animate-spin-reverse-slow" />
-              <div className="absolute inset-12 border border-primary/10 rounded-full animate-pulse" />
-
-              {/* Central Core */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-32 h-32 bg-primary/10 backdrop-blur-md rounded-2xl border border-primary/30 flex items-center justify-center relative transform hover:rotate-12 transition-transform duration-500 group">
-                  <Code className="w-12 h-12 text-primary group-hover:scale-110 transition-transform" />
-                  <div className="absolute -inset-2 bg-primary/20 blur-xl -z-10 rounded-full" />
-                </div>
-              </div>
-
-              {/* Orbiting Icons */}
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4 bg-background border border-border p-2 rounded-lg shadow-lg shadow-accent/20">
-                <Cpu className="w-6 h-6 text-accent" />
-              </div>
-              <div className="absolute bottom-10 right-0 bg-background border border-border p-2 rounded-lg shadow-lg shadow-primary/20">
-                <Terminal className="w-6 h-6 text-primary" />
-              </div>
-            </div>
-          </motion.div>
         </div>
+        <AlertChart />
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-primary/50"
-      >
-        <ArrowDown className="w-6 h-6" />
-      </motion.div>
     </section>
   );
 }

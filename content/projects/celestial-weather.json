@@ -8,7 +8,7 @@
     "start": "2025-06"
   },
   "featured": true,
-  "order": 2,
+  "order": 4,
   "role": "Software engineer, main developer of the API, with a large part of the web app",
   "overview": [
     "Celestial Weather brings together forecasts, cyclone information and weather stations for Bangladesh. It also handles subscriptions and payments.",

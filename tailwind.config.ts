@@ -41,6 +41,8 @@ const config: Config = {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        subtle: "hsl(var(--subtle))",
+        signal: "hsl(var(--signal) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -63,9 +65,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        display: ["var(--font-space)", "sans-serif"],
-        mono: ["var(--font-code)", "monospace"],
+        sans: ["var(--font-plex-sans)", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

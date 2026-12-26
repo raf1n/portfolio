@@ -4,128 +4,107 @@
 
 @layer base {
   :root {
-    /* 
-       Comforting Techie Light 
-       - Background: Soft Porcelain / Off-White (#F8FAFC - Slate 50)
-       - Foreground: Deep Slate (#334155 - Slate 700) for readability
-       - Primary: Tech Teal (#0891B2 - Cyan 600) for tech vibe without harshness
-       - Accent: Amber/Gold (#D97706 - Amber 600) for warmth and 'lucrative' feel
-       - Card: Pure White (#FFFFFF) with soft shadows
-    */
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 215 25% 27%; /* #334155 */
-
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 215 25% 27%;
-
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 27%;
-
-    --primary: 189 94% 43%; /* #06B6D4 (Cyan 500) - Vibrant but readable */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 96.1%; /* #F1F5F9 */
-    --secondary-foreground: 215 25% 27%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 38 92% 50%; /* #F59E0B (Amber 500) */
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 189 94% 43%; /* Cyan Ring */
-
+    --popover-foreground: 0 0% 9%;
+    /* The main button is the text color. Orange is kept for --signal. */
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 240 5% 95%;
+    --muted-foreground: 0 0% 32%;
+    --subtle: 0 0% 42%;
+    --accent: 240 5% 95%;
+    --accent-foreground: 0 0% 9%;
+    --signal: 17 88% 40%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 80%;
+    --ring: 17 88% 40%;
     --radius: 0.5rem;
   }
 
   .dark {
-    /* 
-       Lucrative Techie Palette (Unchanged)
-       - Background: Void Black (#050505)
-       - Primary: Electric Cyan (#00F0FF)
-       - Accent: Luxurious Gold (#FFD700)
-    */
-    --background: 0 0% 2%; /* #050505 */
-    --foreground: 210 40% 98%; /* #F8FAFC */
-
-    --card: 0 0% 4%; /* Slightly lighter than bg */
-    --card-foreground: 210 40% 98%;
-
-    --popover: 0 0% 4%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 183 100% 50%; /* Electric Cyan */
-    --primary-foreground: 0 0% 0%;
-
-    --secondary: 0 0% 10%; /* Deep Gray */
-    --secondary-foreground: 183 100% 50%;
-
-    --muted: 0 0% 10%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 48 96% 53%; /* Gold / Amber */
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 48 96% 53%; /* Gold Ring/Focus */
+    --background: 240 2% 8%;
+    --foreground: 0 0% 93%;
+    --card: 240 4% 10%;
+    --card-foreground: 0 0% 93%;
+    --popover: 240 4% 10%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 0 0% 93%;
+    --primary-foreground: 240 2% 8%;
+    --secondary: 240 3% 14%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 240 3% 14%;
+    --muted-foreground: 240 3% 68%;
+    --subtle: 240 2% 56%;
+    --accent: 240 3% 14%;
+    --accent-foreground: 0 0% 93%;
+    --signal: 22 100% 65%;
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3% 18%;
+    --input: 240 3% 26%;
+    --ring: 22 100% 65%;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans selection:bg-accent/30 selection:text-accent;
+    @apply bg-background text-foreground font-sans;
   }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-display tracking-tight;
+  ::selection {
+    background: hsl(var(--signal) / 0.25);
   }
   code,
   pre {
     @apply font-mono;
   }
-}
-
-@layer utilities {
-  .text-glow {
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-  }
-  .text-glow-gold {
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-  }
-  .border-glow {
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+  .focus-ring {
+    @apply rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background;
+  }
+  .text-link {
+    @apply focus-ring underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-signal;
+  }
+  /* The hero line draws itself once, from left to right. */
+  .chart-line {
+    animation: draw-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chart-line {
+      animation: none;
+    }
+  }
 }
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-secondary rounded-full;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-accent/50;
+
+@keyframes draw-line {
+  from {
+    clip-path: inset(-5% 100% -5% -1%);
+  }
+  to {
+    clip-path: inset(-5% -1% -5% -1%);
+  }
 }

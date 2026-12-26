@@ -8,7 +8,7 @@
     "end": "2025-07"
   },
   "featured": true,
-  "order": 5,
+  "order": 7,
   "role": "Back-end developer, with some work on the customer and admin web apps",
   "overview": [
     "Restro FX is a trading platform where customers hold wallets, add money and move it into trading accounts. The back end also handles bonuses and affiliates.",
