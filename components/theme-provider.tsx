@@ -15,7 +15,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>("dark");
 
   // The script in the layout has already put the saved theme on <html>.
+  // Reading it after hydration keeps the first render the same as the server's.
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (document.documentElement.classList.contains("light")) setThemeState("light");
   }, []);
 
