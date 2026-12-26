@@ -4,16 +4,19 @@ import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section id="hero" className="page flex min-h-[92svh] items-center pb-16 pt-28">
+    <section
+      id="hero"
+      className="page flex min-h-[92svh] items-center pb-16 pt-28"
+    >
       <div className="grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h1 className="text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
             I build back ends that stay correct when things fail
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            I&apos;m Rahim Uddin Rafin, a software engineer in Chittagong,
-            Bangladesh, with more than 3 years of experience. I work on APIs, queues and databases, and on the web
-            apps that use them.
+            I&apos;m Rahim Uddin Rafin, a software engineer in Bangladesh, with
+            more than 3 years of experience. I work on APIs, queues and
+            databases, and on the web apps that use them.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" asChild>
