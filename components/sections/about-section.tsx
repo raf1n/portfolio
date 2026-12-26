@@ -14,7 +14,7 @@ export function AboutSection() {
           <p>
             I like problems where the hard part is deciding what should happen
             when something goes wrong. Away from work I read Dev Community and
-            Medium, and I&apos;m interested in machine learning and data mining.
+            Medium.
           </p>
         </div>
         <Image
