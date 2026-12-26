@@ -11,8 +11,8 @@ export function HeroSection() {
             I build back ends that stay correct when things fail
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            I&apos;m Rahim Uddin Rafin, a full-stack software engineer in
-            Bangladesh. I work on APIs, queues and databases, and on the web
+            I&apos;m Rahim Uddin Rafin, a software engineer in Chittagong,
+            Bangladesh, with more than 3 years of experience. I work on APIs, queues and databases, and on the web
             apps that use them.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

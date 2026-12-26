@@ -26,6 +26,7 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
   ];
   const links = [
     { label: "Visit the site", href: project.links.live },
+    { label: "Open the admin and seller panel", href: project.links.admin },
     { label: "See the code", href: project.links.repo },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 

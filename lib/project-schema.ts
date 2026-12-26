@@ -29,7 +29,7 @@ export type Project = {
   }[];
   credits?: string;
   images: { src: string; alt: string; caption?: string }[];
-  links: { live?: string; repo?: string };
+  links: { live?: string; admin?: string; repo?: string };
 };
 
 export const projectSchema: z.ZodType<Project> = z
@@ -65,7 +65,11 @@ export const projectSchema: z.ZodType<Project> = z
       z.object({ src: text, alt: text, caption: text.optional() }).strict(),
     ),
     links: z
-      .object({ live: z.string().url().optional(), repo: z.string().url().optional() })
+      .object({
+        live: z.string().url().optional(),
+        admin: z.string().url().optional(),
+        repo: z.string().url().optional(),
+      })
       .strict(),
   })
   .strict()

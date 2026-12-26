@@ -11,14 +11,19 @@
   "role": "Full-stack developer in the original team, later rebuilding the shop alone",
   "overview": [
     "EaseShopping is an online shop where several sellers offer their products. It has a storefront for customers and a panel for admins and sellers.",
-    "It began as a team project in January 2023. I later returned to it alone. I upgraded the back end and rebuilt the storefront and the panel."
+    "It began in January 2023 as the work of a team of seven. I later returned to it alone. I upgraded the back end and rebuilt the storefront and the panel."
   ],
   "stack": [
+    "TypeScript",
+    "Next.js",
     "NestJS",
     "PostgreSQL",
     "TypeORM",
-    "Next.js",
-    "SSLCommerz"
+    "Redux Toolkit",
+    "Tailwind CSS",
+    "SSLCommerz",
+    "Docker",
+    "Vercel"
   ],
   "commits": {
     "own": 393,
@@ -46,7 +51,7 @@
     },
     {
       "area": "Accounts",
-      "detail": "Sign-in, email confirmation, password reset and addresses. This replaced Firebase."
+      "detail": "Sign-in, email confirmation, password reset, addresses and role-based access. This replaced Firebase."
     },
     {
       "area": "Sellers",
@@ -66,7 +71,7 @@
     },
     {
       "area": "Testing and hosting",
-      "detail": "Tests of full customer journeys, automatic checks on each change, and hosting on Vercel."
+      "detail": "Tests of full customer journeys against a real PostgreSQL database, run in GitHub Actions, and hosting on Vercel."
     }
   ],
   "stories": [
@@ -87,5 +92,9 @@
   ],
   "credits": "Original team: Mubtasimur Rahman, Mohammad Iqbal Hasan, Toukir Ahammed, Rahat Kabir, Sayem Mahmud and p32929. I later upgraded the back end and rebuilt the storefront and the panel alone.",
   "images": [],
-  "links": {}
+  "links": {
+    "live": "https://easeshopping.vercel.app",
+    "admin": "https://easeshopping-admin.vercel.app",
+    "repo": "https://github.com/raf1n/easeshopping-backend"
+  }
 }

@@ -1,21 +1,22 @@
 import { Section } from "./section";
 
 const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "C++"] },
-  { group: "Back end", items: ["Node.js", "NestJS", "Express", "REST APIs"] },
+  { group: "Back end", items: ["Node.js", "NestJS", "Express", "REST APIs", "WebSockets"] },
+  { group: "Databases", items: ["PostgreSQL", "MongoDB", "TimescaleDB", "TypeORM"] },
   {
-    group: "Data and cloud",
-    items: ["PostgreSQL", "MongoDB", "Redis", "Firebase", "AWS", "Docker"],
+    group: "Systems",
+    items: ["Redis", "BullMQ", "Event-driven architecture", "Distributed systems"],
   },
+  {
+    group: "DevOps and cloud",
+    items: ["Docker", "Nginx", "AWS (EC2, S3, IAM)", "GitHub Actions", "VPS deployment"],
+  },
+  { group: "Testing", items: ["Jest", "Vitest"] },
   {
     group: "Front end",
-    items: ["React", "Next.js", "Redux Toolkit", "React Query", "Tailwind CSS", "Material UI"],
+    items: ["React", "Next.js", "React Query", "Redux Toolkit", "Tailwind CSS"],
   },
-  { group: "Sign-in and access", items: ["JWT", "OAuth", "Role-based access"] },
-  {
-    group: "Tools",
-    items: ["Git", "CI/CD", "Vercel", "Postman", "Jira", "Trello", "ClickUp"],
-  },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "C++"] },
 ];
 
 export function SkillsSection() {

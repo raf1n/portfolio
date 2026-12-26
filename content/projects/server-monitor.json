@@ -14,12 +14,16 @@
     "I built it as a personal project that runs on my own hosting. I wanted alerts I could trust, not a stream of noise."
   ],
   "stack": [
+    "TypeScript",
     "NestJS",
     "React",
+    "PostgreSQL",
     "TimescaleDB",
+    "TypeORM",
     "Redis",
     "BullMQ",
-    "Socket.IO"
+    "Socket.IO",
+    "Docker"
   ],
   "commits": {
     "own": 57,
@@ -47,11 +51,11 @@
     },
     {
       "area": "Alerts",
-      "detail": "Incidents, notifications and where each one is sent."
+      "detail": "Incidents, with messages to Discord, Telegram, email and webhooks."
     },
     {
       "area": "Website checks",
-      "detail": "Regular checks that a site is up."
+      "detail": "Regular checks that a site is up and that its SSL certificate is valid."
     },
     {
       "area": "Uptime",
@@ -63,7 +67,11 @@
     },
     {
       "area": "Access and setup",
-      "detail": "Users, roles, API keys, and a script that installs the whole system on a server."
+      "detail": "Users, roles, API keys, and one command that installs the whole system on a server with HTTPS."
+    },
+    {
+      "area": "Testing",
+      "detail": "Automated tests that run in GitHub Actions on each change."
     }
   ],
   "stories": [
@@ -83,5 +91,7 @@
     }
   ],
   "images": [],
-  "links": {}
+  "links": {
+    "repo": "https://github.com/raf1n/server-monitor"
+  }
 }

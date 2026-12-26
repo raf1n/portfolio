@@ -84,6 +84,15 @@ describe("parseProject", () => {
     ).toThrow(/stories/);
   });
 
+  it("accepts a site, an admin panel and a repository as links", () => {
+    const links = {
+      live: "https://example.com",
+      admin: "https://admin.example.com",
+      repo: "https://github.com/example/app",
+    };
+    expect(parseProject("sample-app.json", validProject({ links })).links).toEqual(links);
+  });
+
   it("keeps the list of work", () => {
     const project = parseProject("sample-app.json", validProject());
     expect(project.workedOn).toEqual([{ area: "API", detail: "Everything." }]);
