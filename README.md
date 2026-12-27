@@ -77,7 +77,3 @@ hooks/           # Custom React hooks
 lib/             # Utility functions
 public/          # Static assets
 ```
-
-## License
-
-MIT
